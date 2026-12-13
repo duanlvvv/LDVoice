@@ -1,0 +1,1 @@
+Các mẫu giọng voices.json lấy nguyên câu từ bộ dữ liệu ViMD (Multi-Dialect Vietnamese, EMNLP 2024, https://huggingface.co/datasets/nguyendv02/ViMD_Dataset), giấy phép CC BY-NC-ND 4.0: chỉ dùng phi thương mại, không chỉnh sửa mẫu gốc (chỉ đổi định dạng sang WAV 24 kHz).

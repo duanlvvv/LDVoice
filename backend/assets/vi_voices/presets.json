@@ -1,0 +1,388 @@
+{
+ "schema_version": 1,
+ "name": "LDVoice Vietnamese designs",
+ "items": [
+  {
+   "id": "ldv_vi_design_01",
+   "type": "preset",
+   "name": "Người dẫn chuyện trầm ấm",
+   "use_case": "narration",
+   "instruct": "male, middle-aged, low pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_02",
+   "type": "preset",
+   "name": "Người kể chuyện dịu dàng",
+   "use_case": "narration",
+   "instruct": "female, middle-aged, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_03",
+   "type": "preset",
+   "name": "Đọc sách nói nữ",
+   "use_case": "narration",
+   "instruct": "female, young adult, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_04",
+   "type": "preset",
+   "name": "Đọc sách nói nam",
+   "use_case": "narration",
+   "instruct": "male, young adult, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_05",
+   "type": "preset",
+   "name": "Ông kể chuyện cổ tích",
+   "use_case": "narration",
+   "instruct": "male, elderly, low pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_06",
+   "type": "preset",
+   "name": "Bà kể chuyện cổ tích",
+   "use_case": "narration",
+   "instruct": "female, elderly, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_07",
+   "type": "preset",
+   "name": "Phát thanh viên nam",
+   "use_case": "informative",
+   "instruct": "male, middle-aged, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_08",
+   "type": "preset",
+   "name": "Phát thanh viên nữ",
+   "use_case": "informative",
+   "instruct": "female, young adult, high pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_09",
+   "type": "preset",
+   "name": "Giảng viên điềm đạm",
+   "use_case": "informative",
+   "instruct": "male, middle-aged, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_10",
+   "type": "preset",
+   "name": "Cô giáo trẻ",
+   "use_case": "informative",
+   "instruct": "female, young adult, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_11",
+   "type": "preset",
+   "name": "Quảng cáo sôi nổi nữ",
+   "use_case": "advertisement",
+   "instruct": "female, young adult, high pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_12",
+   "type": "preset",
+   "name": "Quảng cáo mạnh mẽ nam",
+   "use_case": "advertisement",
+   "instruct": "male, young adult, low pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_13",
+   "type": "preset",
+   "name": "Review TikTok nữ",
+   "use_case": "social",
+   "instruct": "female, teenager, high pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_14",
+   "type": "preset",
+   "name": "Vlog nam trẻ",
+   "use_case": "social",
+   "instruct": "male, teenager, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_15",
+   "type": "preset",
+   "name": "Trò chuyện thân thiện nữ",
+   "use_case": "conversational",
+   "instruct": "female, young adult, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_16",
+   "type": "preset",
+   "name": "Trò chuyện thân thiện nam",
+   "use_case": "conversational",
+   "instruct": "male, young adult, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_17",
+   "type": "preset",
+   "name": "Bé gái",
+   "use_case": "characters",
+   "instruct": "female, child, very high pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_18",
+   "type": "preset",
+   "name": "Bé trai",
+   "use_case": "characters",
+   "instruct": "male, child, high pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_19",
+   "type": "preset",
+   "name": "Nhân vật phản diện",
+   "use_case": "characters",
+   "instruct": "male, middle-aged, very low pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_20",
+   "type": "preset",
+   "name": "Thì thầm bí ẩn",
+   "use_case": "entertainment",
+   "instruct": "female, young adult, low pitch, whisper",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_21",
+   "type": "preset",
+   "name": "MC truyền hình nam",
+   "use_case": "entertainment",
+   "instruct": "male, young adult, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_design_22",
+   "type": "preset",
+   "name": "MC truyền hình nữ",
+   "use_case": "entertainment",
+   "instruct": "female, middle-aged, moderate pitch",
+   "language": "Vietnamese",
+   "facets": {
+    "lang": "Vietnamese"
+   },
+   "sample_script": "Xin chào, mình là giọng đọc của LDVoice. Rất vui được đồng hành cùng bạn hôm nay.",
+   "author": "LDVoice",
+   "license": "LicenseRef-LDVoice",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  }
+ ],
+ "packs": [
+  {
+   "id": "ldv_vi_designs",
+   "name": "Giọng Việt thiết kế",
+   "item_ids": [
+    "ldv_vi_design_01",
+    "ldv_vi_design_02",
+    "ldv_vi_design_03",
+    "ldv_vi_design_04",
+    "ldv_vi_design_05",
+    "ldv_vi_design_06",
+    "ldv_vi_design_07",
+    "ldv_vi_design_08",
+    "ldv_vi_design_09",
+    "ldv_vi_design_10",
+    "ldv_vi_design_11",
+    "ldv_vi_design_12",
+    "ldv_vi_design_13",
+    "ldv_vi_design_14",
+    "ldv_vi_design_15",
+    "ldv_vi_design_16",
+    "ldv_vi_design_17",
+    "ldv_vi_design_18",
+    "ldv_vi_design_19",
+    "ldv_vi_design_20",
+    "ldv_vi_design_21",
+    "ldv_vi_design_22"
+   ]
+  }
+ ]
+}

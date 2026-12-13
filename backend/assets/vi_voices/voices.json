@@ -1,0 +1,686 @@
+{
+ "schema_version": 1,
+ "name": "LDVoice Vietnamese voices",
+ "items": [
+  {
+   "id": "ldv_vi_north_female_1",
+   "type": "voice",
+   "name": "Hà My - Miền Bắc (Bắc Ninh)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Bắc Ninh"
+   },
+   "description": "Giọng nữ miền Bắc, Bắc Ninh, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_female_1.wav",
+    "sha256": "cd1249f9a65045c74fa4636e7f60ce7346ac9c847f7027b7213afdb64aa6381e",
+    "ref_text": "Ngày thì chúng tôi cho gà ăn và gió bắc thì chúng tôi sẽ phủ bạt cho gà ấm và trong thì chúng tôi độn trấu và thường xuyên tăng thuốc bổ cho con gà nó khỏe mạnh."
+   },
+   "author": "ViMD speaker spk_99_0189",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_north_female_2",
+   "type": "voice",
+   "name": "Ngọc Lan - Miền Bắc (Cao Bằng)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Cao Bằng"
+   },
+   "description": "Giọng nữ miền Bắc, Cao Bằng, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_female_2.wav",
+    "sha256": "e4bd46dfd67df700f3f736fe1ce677e65e5dfbd25151003d64e906118c2bfdd1",
+    "ref_text": "Cái thứ hai là tiếp tục đẩy mạnh cái việc học tập và làm theo tư tưởng đạo đức phong cách Hồ Chí Minh trong đội ngũ trí thức. Và đặc biệt coi trọng cái việc thực hiện tự soi tự sửa, tức là tự phê bình và phê bình."
+   },
+   "author": "ViMD speaker spk_11_0156",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_north_female_3",
+   "type": "voice",
+   "name": "Thu Trang - Miền Bắc (Bắc Kạn)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Bắc Kạn"
+   },
+   "description": "Giọng nữ miền Bắc, Bắc Kạn, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_female_3.wav",
+    "sha256": "c22ecef44c6a95333305e32892926888ce31856361821f018c377cfc7cbe2e06",
+    "ref_text": "Thứ nhất là cái đường đi lại khó khăn thì nói chung là ảnh hưởng. Thứ nhất là cái đầu tiên là đưa con đi học đã. Nếu mà có hàng hóa thì vận chuyển cũng rất là vất vả."
+   },
+   "author": "ViMD speaker spk_97_0189",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_north_female_4",
+   "type": "voice",
+   "name": "Minh Thư - Miền Bắc (Lạng Sơn)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Lạng Sơn"
+   },
+   "description": "Giọng nữ miền Bắc, Lạng Sơn, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_female_4.wav",
+    "sha256": "8d0fcda3d63d9f67a585a9c38f66bb899b578b5f17836abad261df688d741c30",
+    "ref_text": "Đây là con đường đi vào thôn Lạc Cái chúng tôi. Trước kia rất là nhỏ hẹp và bà con đi lại khó khăn"
+   },
+   "author": "ViMD speaker spk_12_0141",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_north_male_1",
+   "type": "voice",
+   "name": "Quang Huy - Miền Bắc (Hòa Bình)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Hòa Bình"
+   },
+   "description": "Giọng nam miền Bắc, Hòa Bình, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_male_1.wav",
+    "sha256": "1634ff3798de28a9c6db6200751395aa31b2807921a3808b33a8aa4d0dd20a8f",
+    "ref_text": "Và phải xác định được cái nào là do lỗi chủ quan, cái nào là do lỗi phần mềm. Chủ quan là bao gồm cả quyền bấm nút cũng là chủ quan."
+   },
+   "author": "ViMD speaker spk_28_0182",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_north_male_2",
+   "type": "voice",
+   "name": "Đức Anh - Miền Bắc (Yên Bái)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Yên Bái"
+   },
+   "description": "Giọng nam miền Bắc, Yên Bái, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_male_2.wav",
+    "sha256": "4d53bbf3421ebb62a69d2b5e01cde8d06ba1d4885065fa34a177750597423f3e",
+    "ref_text": "Đối với Động Quan thì, năm hai nghìn không trăm hai mốt thì được huyện giao là hai trồng rừng mới là hai trăm bốn mươi héc. Sau khi nhận kế hoạch, đảng ủy chính quyền địa phương cũng đã tổ chức ra nghị quyết."
+   },
+   "author": "ViMD speaker spk_21_0179",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_north_male_3",
+   "type": "voice",
+   "name": "Tuấn Minh - Miền Bắc (Tuyên Quang)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Tuyên Quang"
+   },
+   "description": "Giọng nam miền Bắc, Tuyên Quang, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_male_3.wav",
+    "sha256": "5923a94721c20a33069de8533882b28937f674ec828e511c81fefc591d03770f",
+    "ref_text": "để tăng cường thu hút đầu tư hơn trong thời gian tới thì việc đầu tiên là phải thật sự là có một cái môi trường tạo một cái môi trường đầu tư thông thoáng, minh bạch, thuận lợi."
+   },
+   "author": "ViMD speaker spk_22_0194",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_north_male_4",
+   "type": "voice",
+   "name": "Hoàng Nam - Miền Bắc (Thái Bình)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc",
+    "province": "Thái Bình"
+   },
+   "description": "Giọng nam miền Bắc, Thái Bình, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_north_male_4.wav",
+    "sha256": "7b02df95d6403aea8e0e4d2632f72f8ca3ae735dff6103293d29cf90673b0a0e",
+    "ref_text": "Nói chung là bây giờ thì thực tế là nó cũng phải mất tám mươi phần trăm rồi Thế còn để khắc phục cái hậu quả thì đợi từ giờ đến cuối tháng còn quả nào thì thu hoạch thì được bớt đi thôi. Chứ không còn làm cách nào khác"
+   },
+   "author": "ViMD speaker spk_17_0270",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_female_1",
+   "type": "voice",
+   "name": "Hoài Thương - Miền Trung (Đà Nẵng)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Đà Nẵng"
+   },
+   "description": "Giọng nữ miền Trung, Đà Nẵng, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_female_1.wav",
+    "sha256": "ba62ba7893f975e3d44b555ff93fbdfb220cb595866189ba6d1fd8ada49c1147",
+    "ref_text": "Thông qua đó, giáo viên sẽ phát triển năng lực, phẩm chất cho học sinh, đáp ứng theo cái chương trình giáo dục phổ thông hai không mười tám"
+   },
+   "author": "ViMD speaker spk_43_0240",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_female_2",
+   "type": "voice",
+   "name": "Thanh Hương - Miền Trung (Quảng Nam)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Quảng Nam"
+   },
+   "description": "Giọng nữ miền Trung, Quảng Nam, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_female_2.wav",
+    "sha256": "9932ea55a63ca934599670e461bc49fb22a0b9bb1ba743e3fa080c060d80a8d5",
+    "ref_text": "Tạo được một cái sân chơi, tổ chức những cái chợ phiên như thế này là một nơi để cho mọi người giao lưu, mọi người bán hàng, mọi người chia sẻ về vấn đề sản xuất, kinh doanh thì đó là một cái đạt được lớn nhất của hội."
+   },
+   "author": "ViMD speaker spk_92_0152",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_female_3",
+   "type": "voice",
+   "name": "Phương Thảo - Miền Trung (Hà Tĩnh)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Hà Tĩnh"
+   },
+   "description": "Giọng nữ miền Trung, Hà Tĩnh, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_female_3.wav",
+    "sha256": "c2e10ca48315f193d3509be6af43faa0cadf165daf3797bd1b960cf2acdaf992",
+    "ref_text": "Rác thải trôi về, trôi về rồi là nó đọng đấy á. Nó hôi thối ảnh hưởng sức khỏe cho người dân. Với nói chung gia súc gia cầm thì nước chảy qua nó uống không được cho sạch."
+   },
+   "author": "ViMD speaker spk_38_0223",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_female_4",
+   "type": "voice",
+   "name": "Kim Ngân - Miền Trung (Quảng Ngãi)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Quảng Ngãi"
+   },
+   "description": "Giọng nữ miền Trung, Quảng Ngãi, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_female_4.wav",
+    "sha256": "e9b24dbe0b7188a8df89146c2ecf105c6d2644e621e1373caae4c9fb90f087a8",
+    "ref_text": "Tui là năm nay bảy mươi lăm tuổi rồi. Mà giờ cả rể tôi là Đinh Duy Thắng. Bây giờ nó bệnh tai biến, bây giờ nó đi đứng gì không được đó."
+   },
+   "author": "ViMD speaker spk_76_0241",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_male_1",
+   "type": "voice",
+   "name": "Văn Hiếu - Miền Trung (Bình Thuận)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Bình Thuận"
+   },
+   "description": "Giọng nam miền Trung, Bình Thuận, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_male_1.wav",
+    "sha256": "55b00a60e7761fe987fdfda8557f8b04cf89d237d32f8e1c9086921bed70a515",
+    "ref_text": "Thì do đó mà cho nên là tôi đề nghị là coi như là những ai mà còn có điều kiện, có đất đai rộng thì nên là giữ lại cây điều."
+   },
+   "author": "ViMD speaker spk_86_0210",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_male_2",
+   "type": "voice",
+   "name": "Công Phúc - Miền Trung (Hà Tĩnh)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Hà Tĩnh"
+   },
+   "description": "Giọng nam miền Trung, Hà Tĩnh, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_male_2.wav",
+    "sha256": "93b39a5d35762853b56796610f6581837f26b2a061db4e6a404ee27af28d9519",
+    "ref_text": "Tôi thấy cái diện mạo mới, đổi mới như vậy thì chúng tôi mong muốn làm nào để có một cái sức khỏe, để hưởng được lâu dài, để tận hưởng được những cái thành quả của là xóm cũng như là nhà nước là tạo điều kiện xây đắp thêm."
+   },
+   "author": "ViMD speaker spk_38_0218",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_male_3",
+   "type": "voice",
+   "name": "Hữu Thắng - Miền Trung (Hà Tĩnh)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Hà Tĩnh"
+   },
+   "description": "Giọng nam miền Trung, Hà Tĩnh, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_male_3.wav",
+    "sha256": "0a204b61137a3c22e86d9eba4fd1983fe5e952c21e2d662b60855be35181620a",
+    "ref_text": "Công ty phải bố trí lực lượng để dùng máy xúc vớt lên và là để tiêu hủy"
+   },
+   "author": "ViMD speaker spk_38_0224",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_central_male_4",
+   "type": "voice",
+   "name": "Đình Trọng - Miền Trung (Bình Định)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung",
+    "province": "Bình Định"
+   },
+   "description": "Giọng nam miền Trung, Bình Định, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_central_male_4.wav",
+    "sha256": "0b1d8303d7be2a4af0c1d5bff4bd2d1441754665131ab9932712f32b16685100",
+    "ref_text": "Cũng mong muốn ở trên cũng là quan tâm cũng như là về mặt phía công ty là có trách nhiệm là tu bổ làm lại con đường để mà có con đường là cho bà con chúng tôi là vận chuyển là những cái cây hoa màu mà chúng tôi đã làm ra."
+   },
+   "author": "ViMD speaker spk_77_0158",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_female_1",
+   "type": "voice",
+   "name": "Ngọc Hân - Miền Nam (Sóc Trăng)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Sóc Trăng"
+   },
+   "description": "Giọng nữ miền Nam, Sóc Trăng, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_female_1.wav",
+    "sha256": "4566374953eb1e8ae6e51675c990686edfd27e9fd33d656f360c69b9c1bd3d91",
+    "ref_text": "Với tổng số tiền là trên hai trăm triệu đồng là do nhân dân trực tiếp đóng góp."
+   },
+   "author": "ViMD speaker spk_83_0125",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_female_2",
+   "type": "voice",
+   "name": "Thùy Vân - Miền Nam (Sóc Trăng)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Sóc Trăng"
+   },
+   "description": "Giọng nữ miền Nam, Sóc Trăng, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_female_2.wav",
+    "sha256": "e92ea4a147fcea7af440f2970f57c1428bc4bd64807137b9782910a05e14ab28",
+    "ref_text": "Con nhỏ với mình qua hỗ trợ dùng tiếp nhà nước đó cho cảm ơn."
+   },
+   "author": "ViMD speaker spk_83_0105",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_female_3",
+   "type": "voice",
+   "name": "Cẩm Tú - Miền Nam (Long An)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Long An"
+   },
+   "description": "Giọng nữ miền Nam, Long An, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_female_3.wav",
+    "sha256": "949eabf4a8fe7c37e823cd0c39c591bbeb3054b62014fa16ee95a7718ef801ed",
+    "ref_text": "Đâu phải ai muốn làm thì làm đâu. Có đồ, đầu ra mình mới có làm được chứ. Làm mà không có đầu ra còn nguyên đó, vốn liếng nhiều lắm. Nói chung là làm cái này vốn nhiều lắm."
+   },
+   "author": "ViMD speaker spk_62_0219",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_female_4",
+   "type": "voice",
+   "name": "Bích Trâm - Miền Nam (Trà Vinh)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Trà Vinh"
+   },
+   "description": "Giọng nữ miền Nam, Trà Vinh, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_female_4.wav",
+    "sha256": "40d60845cc21000e0bfd12eeb8cd6464029ca83f5c0636a9f8dc4a246a6f3382",
+    "ref_text": "Thì hồi đó thì nó mần á, thì nó chưa có chồng, chưa có con đó thì nó còn dư. Đó, rồi tới bây giờ nó cất nhà này rồi nó hết trơn luôn."
+   },
+   "author": "ViMD speaker spk_84_0131",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_male_1",
+   "type": "voice",
+   "name": "Gia Huy - Miền Nam (Sóc Trăng)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Sóc Trăng"
+   },
+   "description": "Giọng nam miền Nam, Sóc Trăng, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_male_1.wav",
+    "sha256": "d48a735b41ee012109190c5bd6d96b20f436889b4bc8d0a347bbdf08acd14548",
+    "ref_text": "Ngày xưa là cây cầu này nó có một mét hai, bây giờ lại ba mét thì cái giao thông kinh tế của giữa liên ấp với nhau thì nó được toàn diện."
+   },
+   "author": "ViMD speaker spk_83_0122",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_male_2",
+   "type": "voice",
+   "name": "Tấn Phát - Miền Nam (Đồng Tháp)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Đồng Tháp"
+   },
+   "description": "Giọng nam miền Nam, Đồng Tháp, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_male_2.wav",
+    "sha256": "7e69f956a715b2b2b11f01957647983923ddae5e39bdc6c9da2985a4edeb8e3f",
+    "ref_text": "Chính bà con nông dân chúng ta sẽ là góp phần để mà làm cho cái cam kết của Việt Nam mình đối với thế giới thì giảm khí nhà kính."
+   },
+   "author": "ViMD speaker spk_66_0184",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_male_3",
+   "type": "voice",
+   "name": "Hoàng Phúc - Miền Nam (Long An)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Long An"
+   },
+   "description": "Giọng nam miền Nam, Long An, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_male_3.wav",
+    "sha256": "c9c1272d9eca2071cc0782d7c4f9cdfc7929b60a2e99bbb48ba5f749c33936b0",
+    "ref_text": "Tăng cường công tác kiểm tra, giám sát, uốn nắn, chấn chỉnh kịp thời, để đảm bảo hoàn thành và vượt các chỉ tiêu, nhiệm vụ, nghị quyết đại hội đề ra với những kết quả cao nhất."
+   },
+   "author": "ViMD speaker spk_62_0235",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  },
+  {
+   "id": "ldv_vi_south_male_4",
+   "type": "voice",
+   "name": "Thanh Tâm - Miền Nam (Sóc Trăng)",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam",
+    "province": "Sóc Trăng"
+   },
+   "description": "Giọng nam miền Nam, Sóc Trăng, mẫu thật từ bộ dữ liệu ViMD.",
+   "audio": {
+    "url": "bundled:ldv_vi_south_male_4.wav",
+    "sha256": "5aeeccbfffb6fcc15ba04dcd768ab173c7c91d5963e5b02c38c19d6588976603",
+    "ref_text": "Công trình đó nó thi công rồi, nó bỏ lên dang dở, đứt cái đường á Rồi tui quyên góp cho bà con ủng hộ, rồi làm cái đường đi nè Rồi cái bà con ủng hộ được mười mấy hai chục triệu, còn nhiêu tôi ra."
+   },
+   "author": "ViMD speaker spk_83_0123",
+   "license": "CC-BY-ND-4.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-13"
+  }
+ ],
+ "packs": [
+  {
+   "id": "ldv_vi_regions",
+   "name": "Giọng Việt 3 miền",
+   "item_ids": [
+    "ldv_vi_north_female_1",
+    "ldv_vi_north_female_2",
+    "ldv_vi_north_female_3",
+    "ldv_vi_north_female_4",
+    "ldv_vi_north_male_1",
+    "ldv_vi_north_male_2",
+    "ldv_vi_north_male_3",
+    "ldv_vi_north_male_4",
+    "ldv_vi_central_female_1",
+    "ldv_vi_central_female_2",
+    "ldv_vi_central_female_3",
+    "ldv_vi_central_female_4",
+    "ldv_vi_central_male_1",
+    "ldv_vi_central_male_2",
+    "ldv_vi_central_male_3",
+    "ldv_vi_central_male_4",
+    "ldv_vi_south_female_1",
+    "ldv_vi_south_female_2",
+    "ldv_vi_south_female_3",
+    "ldv_vi_south_female_4",
+    "ldv_vi_south_male_1",
+    "ldv_vi_south_male_2",
+    "ldv_vi_south_male_3",
+    "ldv_vi_south_male_4"
+   ]
+  }
+ ]
+}

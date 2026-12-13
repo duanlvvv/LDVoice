@@ -1,0 +1,9 @@
+{
+  "productName": "LDVoice",
+  "appId": "com.leduan.ldvoice",
+  "ports": {
+    "backend": 3900,
+    "web": 3901,
+    "electronDev": 3902
+  }
+}

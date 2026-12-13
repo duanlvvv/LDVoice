@@ -1,0 +1,34 @@
+name: Build Vietnamese voice library
+
+on:
+  workflow_dispatch:
+    inputs:
+      per_group:
+        description: "Voices per dialect x gender"
+        default: "4"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q huggingface_hub pandas pyarrow numpy
+      - name: Build
+        env:
+          PER_GROUP: ${{ inputs.per_group }}
+        run: python scripts/ldvoice/build_vi_voices.py --out backend/assets/vi_voices --per-group "$PER_GROUP"
+      - name: Push to vi-voices branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b vi-voices
+          git add -f backend/assets/vi_voices
+          git commit -m "Vietnamese voice library from ViMD (CC BY-NC-ND 4.0)"
+          git push -f origin vi-voices
