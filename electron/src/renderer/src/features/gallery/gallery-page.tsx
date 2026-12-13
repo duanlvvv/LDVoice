@@ -38,6 +38,7 @@ import { setCloneSetting } from '@/lib/store/clone-settings';
 import { onStorageKey } from '@/lib/storage-events';
 import { useAfterPaint } from '@/hooks/use-after-paint';
 import { Skeleton } from '@/components/ui/skeleton';
+import { viInstruct } from '@/lib/vi-labels';
 
 const FACET_LABELS: Record<string, string> = {
   gender: 'clone.cat_Gender',
@@ -53,7 +54,7 @@ export function GalleryPage() {
   const cardsReady = useAfterPaint();
   const navigate = useNavigate();
   const client = useQueryClient();
-  const [zone, setZone] = useState<'archetypes' | 'imports' | 'community'>('archetypes');
+  const [zone, setZone] = useState<'archetypes' | 'imports' | 'community'>('community');
   const searchInput = useRef<HTMLInputElement>(null);
   const [search, setSearch] = useState('');
   const [query, setQuery] = useState('');
@@ -201,7 +202,7 @@ export function GalleryPage() {
           aria-label={t('nav.gallery')}
           className="flex min-w-0 items-center gap-0.5 overflow-x-auto rounded-lg bg-muted/40 p-0.5 ring-1 ring-inset ring-border/50"
         >
-          {(['archetypes', 'community', 'imports'] as const).map((value) => (
+          {(['community', 'archetypes', 'imports'] as const).map((value) => (
             <Button
               key={value}
               size="sm"
@@ -396,7 +397,7 @@ export function GalleryPage() {
                       <h2 className="min-w-0 truncate text-sm font-medium">{item.name}</h2>
                     </div>
                     <p className="flex-1 text-xs leading-5 text-muted-foreground">
-                      {item.instruct}
+                      {viInstruct(item.instruct)}
                     </p>
                     <div className="flex items-center justify-between gap-2">
                       <AudioPreviewButton

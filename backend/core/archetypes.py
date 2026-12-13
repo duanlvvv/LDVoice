@@ -86,13 +86,13 @@ _DIALECTS_SORTED = sorted(_CAT[5])                    # 12 Chinese dialects
 # components (see electron/src/shared/utils/archetypeIcons.jsx). No emoji — they render
 # inconsistently across OSes.
 USE_CASES = [
-    {"id": "narration", "name": "Narration & Story", "icon": "BookOpen"},
-    {"id": "conversational", "name": "Conversational", "icon": "MessagesSquare"},
-    {"id": "characters", "name": "Characters & Animation", "icon": "Drama"},
-    {"id": "social", "name": "Social Media", "icon": "Smartphone"},
-    {"id": "entertainment", "name": "Entertainment & TV", "icon": "Tv"},
-    {"id": "advertisement", "name": "Advertisement", "icon": "Megaphone"},
-    {"id": "informative", "name": "Informative & Educational", "icon": "GraduationCap"},
+    {"id": "narration", "name": "Thuyết minh & kể chuyện", "icon": "BookOpen"},
+    {"id": "conversational", "name": "Hội thoại", "icon": "MessagesSquare"},
+    {"id": "characters", "name": "Nhân vật & hoạt hình", "icon": "Drama"},
+    {"id": "social", "name": "Mạng xã hội", "icon": "Smartphone"},
+    {"id": "entertainment", "name": "Giải trí & truyền hình", "icon": "Tv"},
+    {"id": "advertisement", "name": "Quảng cáo", "icon": "Megaphone"},
+    {"id": "informative", "name": "Thông tin & giáo dục", "icon": "GraduationCap"},
 ]
 _USE_ICON = {c["id"]: c["icon"] for c in USE_CASES}
 

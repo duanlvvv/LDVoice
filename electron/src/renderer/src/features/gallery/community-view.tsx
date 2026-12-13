@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseE
 import { keepPreviousData, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
-import { LanguagesIcon, SearchIcon, SendIcon, StarIcon } from 'lucide-react';
+import { LanguagesIcon, SearchIcon, StarIcon } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -30,6 +30,7 @@ import type { Profile } from '@/lib/api/types';
 import type { Mode } from '@/features/longform/longform-session';
 import { placeLongformVoice } from './place-voice';
 import { VoiceDestinations } from './voice-destinations';
+import { viInstruct, viLanguage } from '@/lib/vi-labels';
 export const communityKey = (item: CommunityItem) =>
   'community:' + (item._source_repo || item.source || 'default') + ':' + item.id;
 
@@ -226,17 +227,6 @@ export function CommunityView({
       if (mounted.current) setBusy(null);
     }
   };
-  const submit = async (type: 'preset' | 'voice') => {
-    setError(null);
-    try {
-      const { url } = await apiJson<{ url: string }>('/community/submit-url?type=' + type);
-      const bridge = getBridge();
-      if (bridge) await bridge.files.openExternal(url);
-      else window.open(url, '_blank', 'noopener,noreferrer');
-    } catch (cause) {
-      setError(describeError(cause));
-    }
-  };
   const items = useMemo(
     () =>
       uniqueCommunityItems(catalogue.data?.pages.flatMap((page) => page.items) || []).filter(
@@ -251,14 +241,6 @@ export function CommunityView({
           <p className="min-w-64 flex-1 text-sm leading-6 text-muted-foreground">
             {t('gallery.community_explainer')}
           </p>
-          <Button variant="ghost" size="sm" onClick={() => void submit('preset')}>
-            <SendIcon />
-            {t('gallery.submit_preset')}
-          </Button>
-          <Button variant="ghost" size="sm" onClick={() => void submit('voice')}>
-            <SendIcon />
-            {t('gallery.submit_voice')}
-          </Button>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <div className="relative min-w-48 flex-1 sm:max-w-72">
@@ -357,7 +339,7 @@ export function CommunityView({
                 </Button>
               </div>
               <p className="flex-1 text-xs leading-5 text-muted-foreground">
-                {item.instruct || item.audio?.ref_text}
+                {item.instruct ? viInstruct(item.instruct) : item.audio?.ref_text}
               </p>
               <CreditLine item={item} />
 
@@ -418,7 +400,7 @@ export function CommunityView({
 function CreditLine({ item }: { item: CommunityItem }) {
   const { t } = useTranslation();
   const profile = authorProfileUrl(item.author);
-  const rest = [item.license, item.language].filter(Boolean).join(' · ');
+  const rest = [item.license, viLanguage(item.language)].filter(Boolean).join(' · ');
   return (
     <p className="text-xs text-muted-foreground">
       {profile ? (
