@@ -1572,6 +1572,7 @@ _UPSTREAM_ROOT_FILES = {
     "moss-tts-nano": ("pyproject.toml", "moss_tts_nano_runtime.py", "requirements.txt",
                       "README.md", "LICENSE"),
     "cosyvoice": ("requirements.txt", "README.md", "LICENSE", "cosyvoice/cli/cosyvoice.py",
+                  "cosyvoice/cli/model.py",
                   "asset/zero_shot_prompt.wav"),
 }
 

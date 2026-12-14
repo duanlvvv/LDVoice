@@ -813,8 +813,11 @@ SPECS: dict[str, SidecarSpec] = {
             "import cosyvoice.dataset.processor; import matcha.utils"
         ),
         source_revision="074ca6dc9e80a2f424f1f74b48bdd7d3fea531cc",
-        source_manifest="requirements.txt",
-        source_required_path="cosyvoice/cli/cosyvoice.py",
+        # Dependencies come from the requirements file shipped with the app
+        # (install_args), so upstream's requirements.txt is never read and a
+        # checkout is proven by the package the sidecar imports.
+        source_manifest="cosyvoice/cli/cosyvoice.py",
+        source_required_path="cosyvoice/cli/model.py",
         extra_sources=(
             ExtraSource(
                 path="third_party/Matcha-TTS",
@@ -1757,32 +1760,90 @@ def _fetch_main_source(spec: SidecarSpec, job: dict) -> None:
         clone_argv.extend([spec.repo_url, str(checkout)])
         rc = _run_logged(job, clone_argv, timeout=_GIT_CLONE_TIMEOUT_S)
         if rc == 0 and spec.source_revision:
-            rc = _run_logged(
-                job,
-                [git, "-C", str(checkout), "checkout", "--detach", spec.source_revision],
-                timeout=_GIT_CLONE_TIMEOUT_S,
-            )
+            rc = _checkout_pinned_revision(job, git, spec, checkout)
         if rc == 0 and _source_layout_ok(spec, checkout):
             _write_source_marker(spec, checkout)
             step["detail"] = "git clone"
             return
-        _log(job, f"git clone failed (exit {rc}) — falling back to source tarball.")
+        if rc == 0:
+            missing = ", ".join(_missing_source_files(spec, checkout))
+            _log(job, f"git clone is missing {missing} — falling back to source tarball.")
+        else:
+            _log(job, f"git clone failed (exit {rc}) — falling back to source tarball.")
         # Windows leaves a failed clone's .git packs read-only; ignore_errors
         # kept them, and the tarball then landed one folder too deep.
         _remove_tree(checkout)
     else:
         _log(job, "git not found — using the source-tarball fallback.")
 
-    _fetch_tarball(spec, job, checkout)
-    if not _source_layout_ok(spec, checkout):
-        raise _StepError(
-            f"Fetched source at {checkout} has no {spec.source_manifest} — the download "
-            "appears incomplete or the upstream layout changed.",
-            "Re-run the install; if it keeps failing, clone the repository "
-            f"manually and set {spec.env_var} to the clone (see the engine docs).",
-        )
-    _write_source_marker(spec, checkout)
-    step["detail"] = "source tarball"
+    # A tarball that arrives incomplete (a cut-off download, files an
+    # antivirus held back while unpacking, a folder left from an earlier try)
+    # is deleted and downloaded again instead of failing the install.
+    problem = ""
+    for attempt in range(1, _TARBALL_ATTEMPTS + 1):
+        if attempt > 1:
+            _log(job, f"{problem} — deleting it and downloading again "
+                      f"(attempt {attempt} of {_TARBALL_ATTEMPTS}) …")
+            _remove_tree(checkout)
+        try:
+            _fetch_tarball(spec, job, checkout)
+        except _IncompleteSource as exc:
+            problem = str(exc)
+            continue
+        missing = _missing_source_files(spec, checkout)
+        if not missing:
+            _write_source_marker(spec, checkout)
+            step["detail"] = "source tarball"
+            return
+        problem = f"Fetched source at {checkout} is missing {', '.join(missing)}"
+    raise _StepError(
+        f"{problem} after {_TARBALL_ATTEMPTS} downloads — the download keeps arriving "
+        "incomplete, or the upstream layout changed.",
+        "Check the connection and any antivirus that scans new files, then re-run the "
+        "install; if it keeps failing, clone the repository manually and set "
+        f"{spec.env_var} to the clone (see the engine docs).",
+    )
+
+
+# Downloads of the source tarball before an incomplete one fails the install.
+_TARBALL_ATTEMPTS = 2
+
+
+class _IncompleteSource(RuntimeError):
+    """An unpacked source tarball lacks files the archive lists."""
+
+
+def _checkout_pinned_revision(job: dict, git: str, spec: SidecarSpec, checkout: Path) -> int:
+    """Check out ``spec.source_revision`` in a fresh depth-1 clone.
+
+    The clone holds only the branch tip. Once upstream moves past the reviewed
+    commit that commit is not in it, and ``git checkout`` fails with "unable to
+    read tree", so every install fell back to the tarball. Fetch the one commit
+    by its id instead (GitHub serves any commit by id)."""
+    argv = [git, "-C", str(checkout), "checkout", "--detach", spec.source_revision]
+    if _run_logged(job, argv, timeout=_GIT_CLONE_TIMEOUT_S) == 0:
+        return 0
+    _log(job, f"Fetching the reviewed commit {spec.source_revision[:12]} …")
+    rc = _run_logged(
+        job,
+        [git, "-C", str(checkout), "fetch", "--depth", "1", "origin", spec.source_revision],
+        timeout=_GIT_CLONE_TIMEOUT_S,
+    )
+    if rc != 0:
+        return rc
+    return _run_logged(
+        job,
+        [git, "-C", str(checkout), "checkout", "--detach", "FETCH_HEAD"],
+        timeout=_GIT_CLONE_TIMEOUT_S,
+    )
+
+
+def _missing_source_files(spec: SidecarSpec, checkout: Path) -> list[str]:
+    """The files that prove a checkout complete, as far as they are absent."""
+    wanted = [spec.source_manifest]
+    if spec.source_required_path and spec.source_required_path not in wanted:
+        wanted.append(spec.source_required_path)
+    return [rel for rel in wanted if not (checkout / rel).is_file()]
 
 
 _SOURCE_REVISION_MARKER = ".voicestudio_source_revision"
@@ -1793,9 +1854,7 @@ _INSTALL_COMPLETE_MARKER = ".voicestudio_install_complete"
 
 
 def _source_layout_ok(spec: SidecarSpec, checkout: Path) -> bool:
-    if not (checkout / spec.source_manifest).is_file():
-        return False
-    return not spec.source_required_path or (checkout / spec.source_required_path).is_file()
+    return not _missing_source_files(spec, checkout)
 
 
 def _write_source_marker(spec: SidecarSpec, checkout: Path) -> None:
@@ -1865,12 +1924,41 @@ def _download_and_extract(job: dict, url: str, dest: Path, work_root: Path, env_
                     "Close programs using that folder (editor, terminal, antivirus scan), then retry the install.",
                 )
             # os.replace-style move keeps this atomic-ish on the same volume.
+            # When Windows refuses the rename (an antivirus scanning the new
+            # files), shutil.move copies instead, so check the result below.
             shutil.move(str(entries[0]), str(dest))
+            missing = _unextracted_files(tmp_tar, entries[0].name, dest)
+            if missing:
+                raise _IncompleteSource(
+                    f"Unpacked source at {dest} is missing {len(missing)} of the "
+                    f"archive's files (first: {missing[0]})"
+                )
     finally:
         try:
             os.unlink(tmp_tar)
         except OSError:
             pass  # temp tarball already gone / locked — harmless leftover
+
+
+def _unextracted_files(tar_path: str, top: str, dest: Path) -> list[str]:
+    """Regular files the archive lists under *top* that are not in *dest* at
+    their full size. Links and unsafe names are never extracted, so skipped."""
+    missing: list[str] = []
+    with tarfile.open(tar_path, "r:gz") as tf:
+        for member in tf.getmembers():
+            if not member.isreg():
+                continue
+            parts = member.name.replace("\\", "/").split("/")
+            if parts[0] != top or len(parts) < 2 or ".." in parts:
+                continue
+            target = dest.joinpath(*parts[1:])
+            try:
+                ok = target.is_file() and target.stat().st_size == member.size
+            except OSError:
+                ok = False
+            if not ok:
+                missing.append("/".join(parts[1:]))
+    return missing
 
 
 def _fetch_tarball(spec: SidecarSpec, job: dict, checkout: Path) -> None:
@@ -1896,7 +1984,19 @@ def _ensure_extra_sources(spec: SidecarSpec, job: dict, checkout: Path) -> None:
         _remove_tree(dest)
         dest.parent.mkdir(parents=True, exist_ok=True)
         _log(job, f"Fetching {extra.path} at {extra.revision[:8]} …")
-        _download_and_extract(job, extra.tarball_url, dest, managed_root(spec), spec.env_var)
+        for attempt in range(1, _TARBALL_ATTEMPTS + 1):
+            try:
+                _download_and_extract(job, extra.tarball_url, dest, managed_root(spec), spec.env_var)
+                break
+            except _IncompleteSource as exc:
+                if attempt == _TARBALL_ATTEMPTS:
+                    raise _StepError(
+                        f"{exc} after {_TARBALL_ATTEMPTS} downloads.",
+                        "Check the connection and any antivirus that scans new files, "
+                        "then re-run the install; if it keeps failing, see the engine docs.",
+                    ) from exc
+                _log(job, f"{exc} — deleting it and downloading again …")
+                _remove_tree(dest)
         if not (dest / extra.required_path).is_file():
             raise _StepError(
                 f"Fetched {extra.path} has no {extra.required_path}; the download "
