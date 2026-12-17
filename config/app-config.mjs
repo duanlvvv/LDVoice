@@ -17,11 +17,19 @@ function requiredPort(value, key) {
 export const PRODUCT_NAME = requiredString(rawConfig.productName, "productName");
 export const APP_ID = requiredString(rawConfig.appId, "appId");
 export const DEFAULT_BACKEND_PORT = requiredPort(rawConfig.ports?.backend, "backend");
+// The installed app keeps off the port used by other apps built from this source;
+// it would attach to their backend otherwise. Source, Docker and phones keep `backend`.
+export const DESKTOP_BACKEND_PORT = requiredPort(rawConfig.ports?.desktop, "desktop");
 export const DEFAULT_WEB_PORT = requiredPort(rawConfig.ports?.web, "web");
 export const DEFAULT_ELECTRON_DEV_PORT = requiredPort(rawConfig.ports?.electronDev, "electronDev");
 export const DEFAULT_ELECTRON_PROXY_PORT = DEFAULT_ELECTRON_DEV_PORT + 1;
 
-const configuredPorts = [DEFAULT_BACKEND_PORT, DEFAULT_WEB_PORT, DEFAULT_ELECTRON_DEV_PORT];
+const configuredPorts = [
+  DEFAULT_BACKEND_PORT,
+  DESKTOP_BACKEND_PORT,
+  DEFAULT_WEB_PORT,
+  DEFAULT_ELECTRON_DEV_PORT,
+];
 if (new Set(configuredPorts).size !== configuredPorts.length) {
   throw new TypeError("config/app.json: default ports must be distinct");
 }

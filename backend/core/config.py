@@ -3,6 +3,8 @@ import os
 import re
 import sys
 
+from core.data_seed import seed_from_environment
+
 def get_app_data_dir():
     custom_dir = os.environ.get("OMNIVOICE_DATA_DIR")
     if custom_dir:
@@ -85,6 +87,8 @@ _ensure_short_hf_cache_on_windows()
 
 
 DATA_DIR = get_app_data_dir()
+# Before ensure_dirs() and every consumer of the database below.
+seed_from_environment(DATA_DIR)
 
 
 def get_engines_dir(data_dir=None):

@@ -7,7 +7,7 @@ import { setTimeout as realDelay } from 'node:timers/promises';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 /**
- * #2445 — "Backend did not answer on port 3900 within 300 s".
+ * #2445 — "Backend did not answer on port 3910 within 300 s".
  *
  * The readiness budget covers the backend. The launch that precedes it — the
  * per-candidate interpreter import probe, staging the bundled sources and port
@@ -234,7 +234,7 @@ it('still fails the backend once it has had its full budget', async () => {
     await vi.advanceTimersByTimeAsync(2_000);
     await untilFailed(supervisor);
     expect(supervisor.status.stage).toBe('failed');
-    expect(supervisor.status.message).toContain('did not answer on port 3900');
+    expect(supervisor.status.message).toContain('did not answer on port 3910');
   } finally {
     (supervisor as unknown as { child: null }).child = null;
     await supervisor.shutdown();
@@ -284,7 +284,7 @@ it('quotes the backend log tail when a silent backend wrote one', async () => {
     await vi.advanceTimersByTimeAsync(11_000);
     await untilFailed(supervisor);
     expect(supervisor.status.stage).toBe('failed');
-    expect(supervisor.status.message).toContain('did not answer on port 3900');
+    expect(supervisor.status.message).toContain('did not answer on port 3910');
     expect(supervisor.status.message).toContain('INFO: loading torch');
     expect(supervisor.status.message).toContain('WARNING: slow disk');
     expect(supervisor.status.message).not.toContain('Last output:');
@@ -395,7 +395,7 @@ it('reads only the end of a long log', async () => {
 
 it('keeps the newest log lines and the advice within what a bug report quotes', () => {
   const tail = Array.from({ length: 40 }, (_, i) => `INFO: line ${i} ${'x'.repeat(80)}`);
-  const message = startupTimeoutMessage(3900, 300_000, {
+  const message = startupTimeoutMessage(3910, 300_000, {
     owned: true,
     logPath: '~/.omnivoice/omnivoice.log',
     logTail: tail,
@@ -403,7 +403,7 @@ it('keeps the newest log lines and the advice within what a bug report quotes', 
   expect(message.length).toBeLessThanOrEqual(MAX_MSG_CHARS);
   expect(message).toContain('INFO: line 39 ');
   expect(message).not.toContain('INFO: line 0 ');
-  expect(message).toMatch(/did not answer on port 3900/);
+  expect(message).toMatch(/did not answer on port 3910/);
   expect(message).toMatch(/raise OMNIVOICE_STARTUP_BUDGET_S \(for example 900\)\.$/);
 });
 
@@ -504,16 +504,16 @@ it('blames no backend for an attach-only wait that times out', async () => {
     await untilFailed(supervisor);
     expect(supervisor.status.stage).toBe('failed');
 
-    // Deny the default port so port selection falls through to 4900, which
+    // Deny the default port so port selection falls through to 4910, which
     // answers the identity probe but never the health one. That is the
     // attach-only wait: a finite budget, and no process of ours to quote.
-    mocks.denied.add(3900);
-    mocks.occupied.add(4900);
+    mocks.denied.add(3910);
+    mocks.occupied.add(4910);
     let identified = 0;
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
-        if (!url.includes(':4900') || ++identified > 1) throw new Error('never ready');
+        if (!url.includes(':4910') || ++identified > 1) throw new Error('never ready');
         return new Response(JSON.stringify({ status: 'starting' }), {
           status: 503,
           headers: { 'x-omnivoice-backend': 'test' },
@@ -522,7 +522,7 @@ it('blames no backend for an attach-only wait that times out', async () => {
     );
     await supervisor.restart();
     expect(mocks.spawn).toHaveBeenCalledTimes(1);
-    expect(supervisor.port).toBe(4900);
+    expect(supervisor.port).toBe(4910);
     await vi.advanceTimersByTimeAsync(11_000);
     await untilFailed(supervisor);
     expect(supervisor.status.stage).toBe('failed');
@@ -680,7 +680,7 @@ it('scrubs credentials and home directories from the quoted backend output', asy
 
 it('keeps the end of one log line too long to quote whole', () => {
   const line = `INFO: start ${'x'.repeat(3_000)} RuntimeError: CUDA driver too old`;
-  const message = startupTimeoutMessage(3900, 300_000, {
+  const message = startupTimeoutMessage(3910, 300_000, {
     owned: true,
     logPath: '~/.omnivoice/omnivoice.log',
     logTail: [line],
@@ -693,7 +693,7 @@ it('keeps the end of one log line too long to quote whole', () => {
 
 it('never splits an emoji when it shortens a log line', () => {
   const line = `INFO: ${'\u{1F600}'.repeat(2_000)}`;
-  const message = startupTimeoutMessage(3900, 300_000, {
+  const message = startupTimeoutMessage(3910, 300_000, {
     owned: true,
     logPath: '~/.omnivoice/omnivoice.log',
     logTail: [line],

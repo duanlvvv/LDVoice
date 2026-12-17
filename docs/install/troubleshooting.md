@@ -1187,7 +1187,8 @@ Where the forensics live: `omnivoice.log`, `run_sentinel.json`, and
 `last_run_crash.json` are all in the backend's data folder
 (`~/Library/Application Support/OmniVoice` on macOS, `%APPDATA%\OmniVoice` on
 Windows, `~/.omnivoice` on Linux, or `$OMNIVOICE_DATA_DIR` — the Docker image
-mounts it as the `omnivoice_data` volume).
+mounts it as the `omnivoice_data` volume; the installed LDVoice app uses the `data`
+folder inside its own app folder, `%APPDATA%\LDVoice\data` on Windows).
 
 ### Google Colab: the UI loads but every action fails with 403
 

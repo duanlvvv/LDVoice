@@ -116,7 +116,10 @@ def connection(explicit: str | None) -> tuple[str, str, str]:
     if chosen:
         raw, source = chosen
     else:
-        raw_port = os.environ.get('OMNIVOICE_PORT', '3900')
+        # The command shipped with the desktop app talks to that app's own backend port
+        # (config/app.json ports.desktop); a source install talks to a source backend.
+        default_port = '3910' if getattr(sys, 'frozen', False) else '3900'
+        raw_port = os.environ.get('OMNIVOICE_PORT', default_port)
         if not raw_port.isascii() or not raw_port.isdecimal() or not 0 < int(raw_port) < 65536:
             raise CLIError('config_error', 'OMNIVOICE_PORT must be an integer from 1 to 65535')
         raw, source = f'http://127.0.0.1:{int(raw_port)}', 'default'

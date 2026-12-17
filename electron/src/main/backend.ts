@@ -79,6 +79,7 @@ import { MAX_MSG_CHARS } from '../shared/utils/bugReportDocument';
 import { availableBackendPort } from './backend-port';
 import { scopedStorage, scopedStorageEnv, type ScopedStorage } from './storage-scope';
 import { legacyStorageEnv } from './legacy-storage';
+import { ownStorageEnv } from './own-storage';
 import { spawn, spawnSync, type ChildProcess, type StdioOptions } from 'node:child_process';
 import { EventEmitter } from 'node:events';
 import {
@@ -121,7 +122,7 @@ import {
 } from './setup-downloads';
 import { scrubText } from '../shared/utils/scrub';
 import { SUPERVISE_ACTIVE_MS as SUPERVISE_POLL_MS, superviseDelayMs } from './supervise-cadence';
-import { DEFAULT_BACKEND_PORT } from '../../../config/app-config.mjs';
+import { DEFAULT_BACKEND_PORT, DESKTOP_BACKEND_PORT } from '../../../config/app-config.mjs';
 
 const DEFAULT_BUDGET_S = 300;
 const READY_POLL_SCHEDULE_MS = [40, 80, 120, 200, 300, 500] as const;
@@ -222,7 +223,8 @@ export type StatusListener = (status: BackendStatus) => void;
 
 export function resolvePort(): number {
   const raw = Number(process.env.OMNIVOICE_PORT);
-  return Number.isInteger(raw) && raw > 0 && raw < 65536 ? raw : DEFAULT_BACKEND_PORT;
+  if (Number.isInteger(raw) && raw > 0 && raw < 65536) return raw;
+  return app.isPackaged ? DESKTOP_BACKEND_PORT : DEFAULT_BACKEND_PORT;
 }
 
 /** Hosts at or below this are "low-spec": a cold backend import is disk/CPU-bound. */
@@ -726,6 +728,7 @@ function childEnv(
       }
     }
   }
+  if (app.isPackaged && !bundled) Object.assign(env, ownStorageEnv(app.getPath('userData'), env));
   // The backend reports the same build commit as the app in bug reports.
   if (!env.OMNIVOICE_BUILD_COMMIT && __BUILD_COMMIT__ !== 'unknown') {
     env.OMNIVOICE_BUILD_COMMIT = __BUILD_COMMIT__;

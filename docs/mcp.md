@@ -113,6 +113,9 @@ Point your client at the mounted endpoint:
 http://localhost:3900/mcp/
 ```
 
+The installed LDVoice desktop app listens on port **3910** instead:
+`http://localhost:3910/mcp/`. Source and Docker backends use 3900.
+
 This local HTTP connection supports consumption tools without an administrator
 key, including clone and design profile creation. Editing, deleting or importing
 saved content requires administrator access. An HTTP connection, including one

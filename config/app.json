@@ -3,6 +3,7 @@
   "appId": "com.leduan.ldvoice",
   "ports": {
     "backend": 3900,
+    "desktop": 3910,
     "web": 3901,
     "electronDev": 3902
   }

@@ -8,6 +8,22 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+### Changed
+
+- **The voice library is easier to read.** Vietnamese and international voices share one
+  card (name, description, preview, use) with search, categories and filters beside them.
+- **The left menu stays open on every page**, with each group expanded. It still folds by
+  hand, and Settings can fold it automatically.
+
+### Fixed
+
+- **LDVoice works beside other apps built from the same source.** The installed app has its
+  own backend port (3910) and its own data folder, so it no longer attaches to another
+  app's backend and shows an empty voice library. Voices, projects and settings are copied
+  on the first start and the old folder is left untouched. Scripts that call the installed
+  app on port 3900 must use 3910; source and Docker backends keep 3900.
+- The mouse wheel scrolls the left menu again.
+
 ## [0.6.1] — 2026-12-12
 
 **Highlights**

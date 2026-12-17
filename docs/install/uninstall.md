@@ -39,6 +39,11 @@ are never deleted by the uninstaller; **Settings → Storage → Remove all data
 (before uninstalling) or `scripts\uninstall.ps1 -Yes` removes those too.
 Runtime or model folders you moved to a custom location are left in place.
 
+The installed LDVoice app keeps its voices and projects in the `data` folder of its
+own app folder (`%APPDATA%\LDVoice\data` on Windows). Its first start copies them
+from the shared `OmniVoice` folder listed below, which other apps built from this
+source may still use; installed engines stay in that shared folder.
+
 ## Resetting instead of uninstalling
 
 **Settings → Storage → Reset & remove** puts part — or all — of VoiceStudio back to
