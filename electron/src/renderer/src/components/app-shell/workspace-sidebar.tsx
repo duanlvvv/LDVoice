@@ -168,7 +168,7 @@ export function WorkspaceSidebar() {
             aria-label={t('app.name')}
             className="workspace-resize-handle absolute inset-y-0 right-0 z-20 w-3 cursor-col-resize touch-none outline-none [--resize-line-offset:0px]"
           />
-          <div className="min-h-0 min-w-0 overflow-y-auto overflow-x-hidden">
+          <div className="studio-scrollbar min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain">
             <WorkspaceNavigation />
           </div>
           <div className="flex min-w-0 shrink-0 flex-col border-t border-border/50">

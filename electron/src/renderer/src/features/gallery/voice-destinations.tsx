@@ -1,14 +1,17 @@
 import { Menu } from '@base-ui/react/menu';
-import { BookOpenIcon, EllipsisIcon, UsersIcon } from 'lucide-react';
+import { BookOpenIcon, EllipsisIcon, UsersIcon, WandSparklesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { buttonVariants } from '@/components/ui/button';
 import { useLongformSession, type Mode } from '@/features/longform/longform-session';
 export function VoiceDestinations({
   disabled,
   onChoose,
+  onDesign,
 }: {
   disabled: boolean;
   onChoose(target: Mode): void;
+  /** Offered for designed voices, whose recipe the designer can open. */
+  onDesign?: () => void;
 }) {
   const { t } = useTranslation();
   const production = useLongformSession().active;
@@ -38,6 +41,15 @@ export function VoiceDestinations({
               <BookOpenIcon className="size-4" />
               {t('gallery.set_audiobook_default')}
             </Menu.Item>
+            {onDesign && (
+              <Menu.Item
+                className="flex cursor-default items-center gap-2 rounded-md px-3 py-2 text-sm outline-none data-highlighted:bg-accent"
+                onClick={onDesign}
+              >
+                <WandSparklesIcon className="size-4" />
+                {t('gallery.open_designer')}
+              </Menu.Item>
+            )}
           </Menu.Popup>
         </Menu.Positioner>
       </Menu.Portal>

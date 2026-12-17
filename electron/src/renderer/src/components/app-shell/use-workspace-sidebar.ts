@@ -66,8 +66,9 @@ export function useWorkspaceSidebarState() {
   // Where the user last asked for the full sidebar; it only applies to this exact page and window size.
   const context = `${pathname}:${compactViewport}`;
   const forceExpanded = layout.expandedLibraryContext === context;
+  // The sidebar stays open everywhere unless the user asked for the rail.
   // Folding on its own needs the preference; closing it by hand does not.
-  const wantsRail = layout.autoCollapseSidebar !== false && (secondaryWorkspace || compactViewport);
+  const wantsRail = layout.autoCollapseSidebar && (secondaryWorkspace || compactViewport);
   const compact = !layout.libraryOpen || (wantsRail && !forceExpanded);
   const setOpen = (open: boolean) =>
     setWorkspace({ libraryOpen: open, expandedLibraryContext: open ? context : null });

@@ -1,7 +1,6 @@
 import { LibraryEmptyState } from '@/components/library-empty-state';
 import {
   AudioLinesIcon,
-  ChevronRightIcon,
   Grid2X2Icon,
   ListFilterIcon,
   RotateCcwIcon,
@@ -23,11 +22,10 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from '@tanstack/react-router';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { LoaderCircleIcon, StarIcon } from 'lucide-react';
+import { StarIcon } from 'lucide-react';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AudioPreviewButton } from '@/components/audio-preview-button';
-import { ProfileAvatar } from '@/components/profile-avatar';
 import { apiJson, apiPath, describeError } from '@/lib/api/client';
 import { queryKeys } from '@/lib/query';
 import type { Profile } from '@/lib/api/types';
@@ -38,7 +36,9 @@ import { setCloneSetting } from '@/lib/store/clone-settings';
 import { onStorageKey } from '@/lib/storage-events';
 import { useAfterPaint } from '@/hooks/use-after-paint';
 import { Skeleton } from '@/components/ui/skeleton';
-import { viInstruct } from '@/lib/vi-labels';
+import { viCategory, viInstruct, viLanguage } from '@/lib/vi-labels';
+import { VoiceCard } from './voice-card';
+import { FilterGroup } from './gallery-filters';
 
 const FACET_LABELS: Record<string, string> = {
   gender: 'clone.cat_Gender',
@@ -262,7 +262,7 @@ export function GalleryPage() {
                 onClick={() => setCategory(item.id)}
               >
                 <TagIcon />
-                {item.name}
+                {viCategory(item.id, item.name)}
               </Button>
             ))}
             <Button
@@ -279,29 +279,16 @@ export function GalleryPage() {
               {t('gallery.filters')}
             </div>
             {Object.entries(FACETS).map(([key, values]) => (
-              <details
+              <FilterGroup
                 key={key}
-                className="group rounded-lg border border-border/45 bg-background/25 px-2.5 py-2 text-xs transition-colors open:bg-background/40"
-              >
-                <summary className="flex cursor-pointer list-none items-center gap-1.5 font-medium">
-                  <ChevronRightIcon className="size-3.5 text-muted-foreground transition-transform group-open:rotate-90" />
-                  {t(FACET_LABELS[key])}
-                  {facets[key] ? ': ' + facets[key] : ''}
-                </summary>
-                <div className="mt-2 flex flex-wrap gap-1">
-                  {values.map((value) => (
-                    <Button
-                      key={value}
-                      size="xs"
-                      variant={facets[key] === value ? 'secondary' : 'ghost'}
-                      aria-pressed={facets[key] === value}
-                      onClick={() => facet(key, value)}
-                    >
-                      {value}
-                    </Button>
-                  ))}
-                </div>
-              </details>
+                label={t(FACET_LABELS[key])}
+                options={values.map((value) => ({
+                  value,
+                  label: key === 'lang' ? viLanguage(value) : viInstruct(value),
+                }))}
+                value={facets[key]}
+                onChange={(value) => facet(key, value)}
+              />
             ))}
             <Button
               className="h-9 w-full justify-start gap-2.5 rounded-lg px-2.5 font-normal [&_svg]:text-muted-foreground"
@@ -376,53 +363,39 @@ export function GalleryPage() {
               )}
               <div className="grid grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))] gap-3">
                 {!cardsReady &&
-                  items.slice(0, 6).map((item) => (
-                    <Skeleton key={item.id} aria-hidden="true" className="h-40" />
-                  ))}
-                {cardsReady && items.map((item) => (
-                  <article key={item.id} className="flex flex-col gap-3 studio-panel p-4">
-                    <div className="flex items-center gap-3">
-                      <ProfileAvatar name={item.name} />
-                      <Button
-                        variant="ghost"
-                        size="icon-xs"
-                        aria-label={t('gallery.favorite') + ': ' + item.name}
-                        aria-pressed={favorites.includes(item.id)}
-                        onClick={() => toggleFavorite(item.id)}
-                      >
-                        <StarIcon
-                          className={favorites.includes(item.id) ? 'fill-primary text-primary' : ''}
+                  items
+                    .slice(0, 6)
+                    .map((item) => <Skeleton key={item.id} aria-hidden="true" className="h-40" />)}
+                {cardsReady &&
+                  items.map((item) => (
+                    <VoiceCard
+                      key={item.id}
+                      name={item.name}
+                      language={item.language}
+                      description={viInstruct(item.instruct)}
+                      favorite={favorites.includes(item.id)}
+                      favoriteLabel={t('gallery.favorite')}
+                      onFavorite={() => toggleFavorite(item.id)}
+                      preview={
+                        <AudioPreviewButton
+                          src={apiPath('/archetypes/' + encodeURIComponent(item.id) + '/preview')}
+                          fallbackSrc={apiPath(
+                            '/archetypes/' + encodeURIComponent(item.id) + '/preview?local=true',
+                          )}
+                          source={'gallery-' + item.id}
                         />
-                      </Button>
-                      <h2 className="min-w-0 truncate text-sm font-medium">{item.name}</h2>
-                    </div>
-                    <p className="flex-1 text-xs leading-5 text-muted-foreground">
-                      {viInstruct(item.instruct)}
-                    </p>
-                    <div className="flex items-center justify-between gap-2">
-                      <AudioPreviewButton
-                        src={apiPath('/archetypes/' + encodeURIComponent(item.id) + '/preview')}
-                        fallbackSrc={apiPath(
-                          '/archetypes/' + encodeURIComponent(item.id) + '/preview?local=true',
-                        )}
-                        source={'gallery-' + item.id}
-                      />
-                      <Button
-                        size="sm"
-                        variant="secondary"
-                        disabled={Boolean(saving)}
-                        onClick={() => void useVoice(item.id)}
-                      >
-                        {saving === item.id && <LoaderCircleIcon className="animate-spin" />}
-                        {t(saving === item.id ? 'gallery.saving' : 'gallery.use_voice')}
-                      </Button>
-                      <VoiceDestinations
-                        disabled={Boolean(saving)}
-                        onChoose={(target) => void useVoice(item.id, target)}
-                      />
-                    </div>
-                  </article>
-                ))}
+                      }
+                      busy={saving === item.id}
+                      disabled={Boolean(saving)}
+                      onUse={() => void useVoice(item.id)}
+                      menu={
+                        <VoiceDestinations
+                          disabled={Boolean(saving)}
+                          onChoose={(target) => void useVoice(item.id, target)}
+                        />
+                      }
+                    />
+                  ))}
               </div>
               {!favoritesOnly && catalogue.hasNextPage && (
                 <Button

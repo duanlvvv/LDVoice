@@ -73,7 +73,7 @@ export function AppearanceSettings() {
         >
           <Switch
             aria-labelledby="sidebar-expanded-label"
-            checked={workspace.autoCollapseSidebar === false}
+            checked={!workspace.autoCollapseSidebar}
             onCheckedChange={(pinned) => setWorkspace({ autoCollapseSidebar: !pinned })}
           />
         </SettingsRow>

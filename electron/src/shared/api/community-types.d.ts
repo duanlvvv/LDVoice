@@ -8,6 +8,7 @@ export interface CommunityItem {
   instruct?: string;
   language: string;
   sample_script?: string;
+  description?: string;
   audio?: { url: string; ref_text?: string; duration?: number; sha256?: string };
   author?: string;
   license?: string;

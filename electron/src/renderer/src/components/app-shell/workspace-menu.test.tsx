@@ -24,10 +24,10 @@ it('opens the current workflow, lets users collapse it, and follows route change
   const voice = screen.getByRole('button', { name: 'nav.voice' });
   expect(voice).toHaveAttribute('aria-expanded', 'true');
   expect(screen.getByRole('link', { name: 'nav.gallery' })).toHaveAttribute('href', '/gallery');
-  // Groups away from the current page start closed.
+  // Every group starts open, so each page is one click away.
   expect(screen.getByRole('button', { name: 'nav.automate' })).toHaveAttribute(
     'aria-expanded',
-    'false',
+    'true',
   );
   fireEvent.click(voice);
   expect(voice).toHaveAttribute('aria-expanded', 'false');
@@ -99,9 +99,16 @@ it('closes the compact flyout when choosing the current route again', async () =
   await waitFor(() => expect(screen.queryByRole('link', { name: 'nav.gallery' })).toBeNull());
 });
 
+it('leaves scrolling to the expanded sidebar, so the wheel is not swallowed', () => {
+  const { rerender } = render(<WorkspaceNavigation />);
+  const nav = () => screen.getByRole('navigation', { name: 'nav.workspaces' });
+  expect(nav().className).not.toMatch(/overflow-y|overscroll/);
+  rerender(<WorkspaceNavigation compact />);
+  expect(nav()).toHaveClass('overflow-y-auto');
+});
+
 it('links to API activity from expanded navigation and the compact Automate group', async () => {
   const { rerender } = render(<WorkspaceNavigation />);
-  fireEvent.click(screen.getByRole('button', { name: 'nav.automate' }));
   expect(screen.getByRole('link', { name: 'nav.api_activity' })).toHaveAttribute(
     'href',
     '/api-activity',

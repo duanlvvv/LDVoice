@@ -184,13 +184,16 @@ function NavigationGroup({
       : label === 'nav.dub'
         ? 'dubbing-group'
         : label.slice(4);
-  const [expanded, setExpanded] = useState(active);
+  const [expanded, setExpanded] = useState(true);
   const popupOpen = openGroup === label;
   const setPopupOpen = (open: boolean) => onFlyoutChange(label, open);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const id = useId();
-  useEffect(() => setExpanded(active), [pathname, active]);
+  // Every group starts open; going to a page inside a folded one opens it again.
+  useEffect(() => {
+    if (active) setExpanded(true);
+  }, [pathname, active]);
   const triggerClass = cn(
     itemClass,
     'w-full',
@@ -338,8 +341,12 @@ export function WorkspaceNavigation({ compact = false }: { compact?: boolean }) 
       data-slot="workspace-navigation"
       aria-label={t('nav.workspaces')}
       className={cn(
-        'min-h-0 overflow-y-auto overscroll-contain py-2 [scrollbar-width:none]',
-        compact ? 'flex flex-col items-center gap-1 px-1' : 'shrink-0 space-y-0.5 px-3',
+        'py-2',
+        // The expanded sidebar scrolls this list itself: a second scroller here
+        // would contain the mouse wheel without having anything to scroll.
+        compact
+          ? 'flex min-h-0 flex-col items-center gap-1 overflow-y-auto overscroll-contain px-1 [scrollbar-width:none]'
+          : 'space-y-0.5 px-3',
       )}
     >
       {compact && <NavigationLink compact destination={['/', 'nav.home', HouseIcon]} />}

@@ -16,6 +16,7 @@ vi.mock('@/lib/api/client', async (importOriginal) => ({
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock('@/components/bridge', () => ({
+  isMac: () => false,
   getBridge: () => ({ files: { openExternal: mocks.external } }),
 }));
 vi.mock('@/lib/store/clone-settings', () => ({ patchCloneSettings: mocks.patch }));
@@ -23,6 +24,7 @@ vi.mock('@/components/audio-preview-button', () => ({ AudioPreviewButton: () => 
 import {
   CommunityView,
   authorProfileUrl,
+  facetOptions,
   communityKey,
   isNewItem,
   matchesCommunitySearch,
@@ -113,6 +115,33 @@ it('filters by pack on the server and keeps every pack as an option', async () =
   expect(mocks.external).toHaveBeenCalledWith('https://github.com/iluucasz');
 });
 
+it('narrows the list by category, region and favorites, then resets', async () => {
+  const north = { ...item, id: 'n', name: 'Bac', use_case: 'narration', facets: { region: 'Bắc' } };
+  const south = { ...item, id: 's', name: 'Nam', use_case: 'social', facets: { region: 'Nam' } };
+  mocks.api.mockResolvedValue({ total: 2, offset: 0, limit: 500, items: [north, south] });
+  show();
+  await screen.findByRole('heading', { name: 'Bac' });
+  const names = () => screen.queryAllByRole('heading').map((node) => node.textContent);
+  fireEvent.click(screen.getByRole('button', { name: 'Mạng xã hội' }));
+  expect(names()).toEqual(['Nam']);
+  fireEvent.click(screen.getByRole('button', { name: 'gallery.reset' }));
+  fireEvent.click(screen.getByRole('button', { name: /Miền Bắc/ }));
+  expect(names()).toEqual(['Bac']);
+  fireEvent.click(screen.getByRole('button', { name: 'gallery.reset' }));
+  expect(names()).toEqual(['Bac', 'Nam']);
+  fireEvent.click(screen.getByRole('button', { name: 'gallery.favorites' }));
+  expect(names()).toEqual([]);
+  expect(screen.getByText('gallery.empty_favorites')).toBeInTheDocument();
+});
+
+it('offers only facet values the voices really have', () => {
+  const female = { ...item, facets: { gender: 'female', age: null } };
+  expect(facetOptions([female, female], 'gender', (value) => value)).toEqual([
+    { value: 'female', label: 'female', count: 2 },
+  ]);
+  expect(facetOptions([female], 'age', (value) => value)).toEqual([]);
+});
+
 it('marks items added in the last 30 days as new', () => {
   const now = Date.parse('2026-10-26T12:00:00Z');
   expect(isNewItem({ ...item, added_at: '2026-10-20' }, now)).toBe(true);
@@ -124,6 +153,7 @@ it('marks items added in the last 30 days as new', () => {
 it('links only real GitHub handles, never the house author', () => {
   expect(authorProfileUrl('iluucasz')).toBe('https://github.com/iluucasz');
   expect(authorProfileUrl('VoiceStudio')).toBeNull();
+  expect(authorProfileUrl('LDVoice')).toBeNull();
   expect(authorProfileUrl('Jane Doe')).toBeNull();
   expect(authorProfileUrl('-bad')).toBeNull();
   expect(authorProfileUrl('a'.repeat(40))).toBeNull();

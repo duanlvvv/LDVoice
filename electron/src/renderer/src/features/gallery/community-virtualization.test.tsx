@@ -19,7 +19,7 @@ vi.mock('@/lib/api/client', async (importOriginal) => ({
 }));
 vi.mock('@tanstack/react-router', () => ({ useNavigate: () => mocks.navigate }));
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock('@/components/bridge', () => ({ getBridge: () => null }));
+vi.mock('@/components/bridge', () => ({ getBridge: () => null, isMac: () => false }));
 vi.mock('@/lib/store/clone-settings', () => ({ patchCloneSettings: vi.fn() }));
 vi.mock('@/components/media-player', async () => {
   const { useEffect, useRef } = await import('react');
@@ -45,7 +45,7 @@ vi.mock('@/components/media-player', async () => {
 });
 import { CommunityView, communityKey } from './community-view';
 
-let viewport = 900;
+let viewport = 1100;
 const mediaListeners = new Set<() => void>();
 const clients: QueryClient[] = [];
 const voices = (count: number, offset = 0): CommunityItem[] =>
@@ -61,14 +61,14 @@ const voices = (count: number, offset = 0): CommunityItem[] =>
   }));
 
 beforeEach(() => {
-  viewport = 900;
+  viewport = 1100;
   mocks.api.mockReset();
   mocks.mounts = 0;
   mocks.live = null;
   mocks.players.clear();
   vi.stubGlobal('matchMedia', (query: string) => ({
     get matches() {
-      return viewport >= (query.includes('80rem') ? 1280 : 768);
+      return viewport >= parseFloat(query.match(/[\d.]+/)![0]) * 16;
     },
     addEventListener: (_: string, fn: () => void) => mediaListeners.add(fn),
     removeEventListener: (_: string, fn: () => void) => mediaListeners.delete(fn),
@@ -199,9 +199,9 @@ it('preserves a real active preview through scrolling and responsive columns', a
   expect(mocks.live?.sourceKey).toBe(source);
   expect(within(first).getByRole('button', { name: 'player.pause' })).toBeInTheDocument();
   for (const [width, columns] of [
-    [1400, 3],
+    [1700, 3],
     [700, 1],
-    [900, 2],
+    [1100, 2],
   ]) {
     resize(width);
     await waitFor(() =>
@@ -299,7 +299,7 @@ it('keeps both media instances when their shared row splits during resize', asyn
     ownerB = mocks.players.get(keyB)!.token;
   act(() => screen.getByRole('searchbox').focus());
   fireEvent.scroll(view.container.querySelector('section')!, { target: { scrollTop: 30000 } });
-  for (const width of [700, 1400, 900]) {
+  for (const width of [700, 1700, 1100]) {
     resize(width);
     expect(mocks.players.get(keyA)?.token).toBe(ownerA);
     expect(mocks.players.get(keyB)?.token).toBe(ownerB);
