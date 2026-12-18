@@ -8,8 +8,19 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [1.0.3] — 2026-12-18
+
+**Highlights**
+
+- 46 more Vietnamese voices in the library
+- A simpler voice library, and a left menu that stays open
+- LDVoice runs beside other apps built from this source, with its own data, settings and port
+- Vietnamese dubbing and subtitles follow the speech again
+- Resetting logs or removing data no longer deletes more than you chose
+
 ### Added
 
+- Check, version-bump and release scripts for LDVoice (#1)
 - 46 more Vietnamese voices in the library: 26 regional VieNeu voices (Apache-2.0) and 20 designed OmniVoice voices for non-commercial use
 
 ### Changed
