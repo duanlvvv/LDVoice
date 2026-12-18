@@ -130,6 +130,7 @@ async function canonical(path: string): Promise<string | null> {
 const APP_NAMES = new Set([
   'omnivoice',
   '.omnivoice',
+  'ldvoice',
   'voicestudio',
   'com.debpalash.omnivoice-studio',
 ]);
@@ -232,6 +233,16 @@ export async function modelsAreShared(models: string, data: string): Promise<boo
   return !strictlyWithin(physicalModels, physicalData);
 }
 
+/**
+ * The backend keeps its crash log in the data folder, so the "logs folder" it reports can
+ * be the data folder itself. Only a folder that does not hold the data is a logs folder.
+ */
+async function dedicatedLogs({ logs, data }: ResetRoots): Promise<string[]> {
+  if (!logs) return [];
+  const holdsData = within((await canonical(data)) ?? data, (await canonical(logs)) ?? logs);
+  return holdsData ? [] : [logs];
+}
+
 async function scopeTargets(key: DiskResetScope, roots: ResetRoots): Promise<string[]> {
   switch (key) {
     case 'settings':
@@ -262,7 +273,7 @@ async function scopeTargets(key: DiskResetScope, roots: ResetRoots): Promise<str
         join(roots.data, 'crash_log.txt'),
         join(roots.data, 'error_journal.jsonl'),
         ...(await prefixedChildren(roots.data, 'omnivoice.log')),
-        ...(roots.logs ? [roots.logs] : []),
+        ...(await dedicatedLogs(roots)),
       ];
   }
 }

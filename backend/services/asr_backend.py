@@ -825,6 +825,12 @@ _align_lock = threading.Lock()
 _ALIGN_DEVICE_ENV = "OMNIVOICE_ALIGN_DEVICE"
 
 
+#: Languages whose default WhisperX aligner cannot align. Vietnamese points at
+#: ``nguyenvulebinh/wav2vec2-base-vi``, a checkpoint without a trained CTC head:
+#: its random output packed every word into the first seconds of the audio.
+_UNTRAINED_ALIGNERS = frozenset({"vi"})
+
+
 def load_align_model(language_code: str, device: str):
     """Lazy-load (and cache) the wav2vec2 aligner for a language.
 
@@ -838,6 +844,8 @@ def load_align_model(language_code: str, device: str):
         logger.info("%s Keeping native word timestamps.", reason)
         return None
     key = (language_code, device)
+    if language_code in _UNTRAINED_ALIGNERS:
+        return None
     # One read and a local result: release_align_models() may clear the cache
     # from another thread at any point, so a second lookup could miss (#4585).
     with _align_lock:
@@ -1355,6 +1363,26 @@ class WhisperXBackend(ASRBackend):
             except Exception as e:
                 logger.debug("add_safe_globals failed (harmless): %s", e)
 
+    def _native_word_timing(self, audio, language: str, task: str) -> dict | None:
+        """Whisper's own word timing, from the model already loaded. WhisperX's
+        batched decode returns whole voice spans (up to 30 s) without words."""
+        segments, _ = self._asr.model.transcribe(
+            audio, language=language, task=task, word_timestamps=True, vad_filter=True,
+            condition_on_previous_text=False,
+        )
+        timed = [
+            {
+                "text": seg.text,
+                "start": seg.start,
+                "end": seg.end,
+                "words": [
+                    {"word": w.word, "start": w.start, "end": w.end} for w in seg.words or []
+                ],
+            }
+            for seg in segments
+        ]
+        return {"segments": timed} if timed else None
+
     def _get_align(self, language_code: str):
         """Lazy-load the wav2vec2 alignment model for this language. WhisperX
         bundles aligners for ~20 major languages; for the others we fall back
@@ -1397,6 +1425,11 @@ class WhisperXBackend(ASRBackend):
                     )
                 except Exception as e:
                     logger.warning("whisperx alignment failed: %s — using raw timestamps", e)
+            elif lang in _UNTRAINED_ALIGNERS and result["segments"]:
+                try:
+                    result = self._native_word_timing(audio, lang, task) or result
+                except Exception as e:  # noqa: BLE001 — keep the transcript
+                    logger.warning("native word timing failed: %s — using raw timestamps", e)
 
         # Normalise to the shape segment_transcript(...) expects: chunks +
         # segments + language metadata. whisperx's post-align result has

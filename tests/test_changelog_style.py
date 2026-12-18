@@ -41,6 +41,14 @@ _REF_REQUIRED_SECTIONS = {"Added", "Fixed"}
 # work with no issue or PR to point at). Match is by substring; keep this list
 # short and delete entries once they ship in a tagged release.
 _REF_ALLOWLIST = (
+    # LDVoice owner requests and defects found on the owner's machine, no public issue
+    "46 more Vietnamese voices in the library",
+    "The installed LDVoice runs beside other apps",
+    "The mouse wheel scrolls the left menu again",
+    "Vietnamese dubbing and subtitles follow the speech again",
+    "LDVoice keeps its saved settings in its own folder",
+    "Resetting only the logs no longer deletes your voices",
+    "Remove all data works in LDVoice",
     # owner commit 7036e101 — first-run consent prompt, committed straight to main
     "First-run consent question for the existing opt-in analytics",
     # owner commits ce842737 + dc766baf — Colab notebook, committed straight to main

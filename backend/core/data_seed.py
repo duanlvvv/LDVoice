@@ -16,6 +16,8 @@ import sqlite3
 logger = logging.getLogger("omnivoice.data_seed")
 
 _DB = "omnivoice.db"
+# Outlives the database: deleting your content in Settings must not bring it back.
+_MARKER = ".shared-data-copied"
 # Media whose absolute paths are stored in the database. Engines are not here:
 # they are shared in place through OMNIVOICE_ENGINES_DIR, never copied.
 _MEDIA_DIRS = ("voices", "outputs", "dub_jobs", "preview")
@@ -52,10 +54,16 @@ def _repoint_media(db: sqlite3.Connection, source: Path, target: Path) -> None:
 
 
 def seed_data_dir(source: str | os.PathLike[str], target: str | os.PathLike[str]) -> bool:
-    """Copy *source* into *target* once. The database lands last and marks success,
-    so an interrupted copy is simply repeated on the next start."""
+    """Copy *source* into *target* once. The marker is written after the database,
+    which lands last, so an interrupted copy is simply repeated on the next start."""
     source, target = Path(source).resolve(), Path(target).resolve()
-    if source == target or (target / _DB).exists() or not (source / _DB).is_file():
+    marker = target / _MARKER
+    if source == target or marker.exists():
+        return False
+    if (target / _DB).exists():
+        marker.touch()
+        return False
+    if not (source / _DB).is_file():
         return False
     target.mkdir(parents=True, exist_ok=True)
     for entry in source.iterdir():
@@ -80,6 +88,7 @@ def seed_data_dir(source: str | os.PathLike[str], target: str | os.PathLike[str]
         copy.close()
         live.close()
     os.replace(partial, target / _DB)
+    marker.touch()
     logger.info("Copied the shared data folder into LDVoice's own")
     return True
 
