@@ -649,6 +649,1182 @@
    "license": "CC-BY-ND-4.0",
    "source": "ldvoice",
    "added_at": "2026-12-13"
+  },
+  {
+   "id": "end_vi_south_thuy_dung",
+   "type": "voice",
+   "name": "Thùy Dung - Miền Nam",
+   "use_case": "informative",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nữ miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_thuy_dung.wav",
+    "sha256": "a4f6cd34104b4a4dda6b563d294307ae495d90fb85614829981f31cb0dac712c",
+    "ref_text": "Chiều nay trời mát, mình ghé chợ mua ít trái cây rồi về. Ngoài hiên, gió thổi nghe dễ chịu quá."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_thai_son",
+   "type": "voice",
+   "name": "Thái Sơn - Miền Nam",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nam miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_thai_son.wav",
+    "sha256": "5babc06890f7d7f42c94b758d9eadddf424fb9d1feba9280c002122c69d1bf7e",
+    "ref_text": "Tới bến sông, tụi nhỏ rủ nhau ngồi dưới bóng cây. Chiếc ghe vừa qua để lại mấy đợt sóng lăn tăn."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_thuc_doan",
+   "type": "voice",
+   "name": "Thục Đoan - Miền Nam",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nữ miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_thuc_doan.wav",
+    "sha256": "00febc435f3136958c290826fa0e2f52ae02f4799577843d2a68e463d13ac37f",
+    "ref_text": "Hồi nhỏ, cứ nghe mưa rơi trên mái tôn là tụi mình chạy ra hiên, ngồi nghe bà ngoại kể chuyện."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_minh_triet",
+   "type": "voice",
+   "name": "Minh Triết - Miền Nam",
+   "use_case": "informative",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nam miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_minh_triet.wav",
+    "sha256": "220df2f2e7374f675792f2d32b873ea37e271e377d00370dec4eeb6454742269",
+    "ref_text": "Sáng mai, chợ nổi họp từ lúc trời còn mát. Khách có thể lên ghe ngay ở bến gần đầu cầu."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_my_duyen",
+   "type": "voice",
+   "name": "Mỹ Duyên - Miền Nam",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nữ miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_my_duyen.wav",
+    "sha256": "944428de557f4b85961bb0cc3a17687905f8b70d74476cf2089aa16a90c25f2c",
+    "ref_text": "Con mèo nhỏ nằm im bên cửa sổ. Tới khi nghe tiếng dép ngoài sân, nó mới nhảy xuống đi tìm chị."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_duc_tri",
+   "type": "voice",
+   "name": "Đức Trí - Miền Nam",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nam miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_duc_tri.wav",
+    "sha256": "4d8ac7f4e021bce4b4d427eeb9cdbe0b7bf59a7db8a2f5765a0b5a525411d477",
+    "ref_text": "Chú Tư chèo xuồng qua rạch, mang theo một rổ ổi. Tới giữa đường, chú dừng lại chờ nước lớn."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_kim_thanh",
+   "type": "voice",
+   "name": "Kim Thanh - Miền Nam",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nữ miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_kim_thanh.wav",
+    "sha256": "0eec429c021815b6cb0a780cb65f58f9ca835ab58c9785d538985b30f8882586",
+    "ref_text": "Bữa đó, cả nhà ngồi ngoài sân lựa đậu. Mẹ vừa làm vừa kể chuyện hồi mới về sống ở xóm này."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_adam",
+   "type": "voice",
+   "name": "Adam - Miền Nam",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nam miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_adam.wav",
+    "sha256": "0a927e72c6061e7fd4eaef69b33fe3e7ae365a29389653c9b0aad29c4f1647e6",
+    "ref_text": "Bạn tới rồi hả? Vô ngồi chơi, mình pha bình trà đá. Lát nữa trời dịu, tụi mình đi bộ ra bờ sông."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_south_ai_han",
+   "type": "voice",
+   "name": "Ái Hân - Miền Nam",
+   "use_case": "informative",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Nam"
+   },
+   "description": "Giọng nữ miền Nam, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_south_ai_han.wav",
+    "sha256": "a5fe63a6ad9fdbab2edfb4e13f889dddc8976e37346757ecc3f8ecda0b3661fe",
+    "ref_text": "Chuyến xe đầu tiên khởi hành lúc sáng sớm. Cô chú có thể mua vé ngay tại quầy ở cổng chính."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_adam_bua",
+   "type": "voice",
+   "name": "Adam bựa - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_adam_bua.wav",
+    "sha256": "f175b2cac6b0e47100e7bee95a6d72ba4665bf7d37f75d2b461e460372b5c80a",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_truc_ly",
+   "type": "voice",
+   "name": "Trúc Ly - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nữ miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_truc_ly.wav",
+    "sha256": "311ee3311feaa73deb1f66b946b58538271e0f37ef3df9b8f1c831f1df4f5fc8",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_anh_khoi",
+   "type": "voice",
+   "name": "Anh Khôi - Miền Bắc",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_anh_khoi.wav",
+    "sha256": "7b833a138cdfdf1ad70bfeafe2404ac656ef78397986652ad80a571028c307f4",
+    "ref_text": "Khi nắng vừa lên, cô bé mở cửa sổ. Từ ngoài vườn, hương hoa theo gió nhẹ bay vào phòng."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_mai_anh",
+   "type": "voice",
+   "name": "Mai Anh - Miền Bắc",
+   "use_case": "informative",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nữ miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_mai_anh.wav",
+    "sha256": "d47b81955a5422f174cb147873e876f7422033a31c5da569cc51b21cf6d48903",
+    "ref_text": "Thư viện mở cửa từ sáng thứ hai. Bạn có thể đăng ký thẻ ở quầy hướng dẫn ngay lối vào."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_minh_quan_pro",
+   "type": "voice",
+   "name": "Minh Quân Pro - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_minh_quan_pro.wav",
+    "sha256": "33d7b5f0e674323efadd43ab8dbbad8f96a5a46f923eaf5c0449063524e598e0",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_thien_tam_duc",
+   "type": "voice",
+   "name": "Thiền Tâm Đức - Miền Bắc",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_thien_tam_duc.wav",
+    "sha256": "70dd4433a519d59c0b471a0952bbe2d922a77d7f57699fc74a32d8794541a434",
+    "ref_text": "Khi nắng vừa lên, cô bé mở cửa sổ. Từ ngoài vườn, hương hoa theo gió nhẹ bay vào phòng."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_ngoc_huyen",
+   "type": "voice",
+   "name": "Ngọc Huyền - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nữ miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_ngoc_huyen.wav",
+    "sha256": "52349653ef458246ecf2e1044173259a62b44ed3843d87e2d2113942a06a4ca1",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_minh_duc",
+   "type": "voice",
+   "name": "Minh Đức - Miền Bắc",
+   "use_case": "informative",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_minh_duc.wav",
+    "sha256": "491601048ba0e6538f5a228491f27d4f1aa14d8c599b31673642eac06ba22bd6",
+    "ref_text": "Thư viện mở cửa từ sáng thứ hai. Bạn có thể đăng ký thẻ ở quầy hướng dẫn ngay lối vào."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_pham_tuyen",
+   "type": "voice",
+   "name": "Phạm Tuyên - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_pham_tuyen.wav",
+    "sha256": "34c8e3ce15d0354f44c0b858d85371b3ceaafff30a3695f2f23e10d364f083db",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_xuan_vinh",
+   "type": "voice",
+   "name": "Xuân Vĩnh - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_xuan_vinh.wav",
+    "sha256": "fafadcce93f8005b46a37f5f49065ece995455e2bd99f6ae97298e4b6be5c5f8",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_thanh_binh",
+   "type": "voice",
+   "name": "Thanh Bình - Miền Bắc",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_thanh_binh.wav",
+    "sha256": "9b997cfab667c28ada07f25cd06f159397a2e41a20abbe8971487e6bc6724221",
+    "ref_text": "Khi nắng vừa lên, cô bé mở cửa sổ. Từ ngoài vườn, hương hoa theo gió nhẹ bay vào phòng."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_ngoc_linh",
+   "type": "voice",
+   "name": "Ngọc Linh - Miền Bắc",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nữ miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_ngoc_linh.wav",
+    "sha256": "bd39c658c5bf14e7bd03203a06b050548d657cec5dffc0c44448f64ad3f67042",
+    "ref_text": "Khi nắng vừa lên, cô bé mở cửa sổ. Từ ngoài vườn, hương hoa theo gió nhẹ bay vào phòng."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_doan_trang",
+   "type": "voice",
+   "name": "Đoan Trang - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nữ miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_doan_trang.wav",
+    "sha256": "d1ea91f6ab051fa5a765d30e3023b356da486653a5303f5c247bf4189e9a7d28",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_quynh_anh",
+   "type": "voice",
+   "name": "Quỳnh Anh - Miền Bắc",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nữ miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_quynh_anh.wav",
+    "sha256": "934fac801261a340e8699827cf1c90a7379a17924a754b76f1b7ed60ac802fb5",
+    "ref_text": "Khi nắng vừa lên, cô bé mở cửa sổ. Từ ngoài vườn, hương hoa theo gió nhẹ bay vào phòng."
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_north_manh_dung",
+   "type": "voice",
+   "name": "Mạnh Dũng - Miền Bắc",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Bắc"
+   },
+   "description": "Giọng nam miền Bắc, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_north_manh_dung.wav",
+    "sha256": "ef6ebfa5d2634cf7f18a64c6e1473007c67a90cbda3c53c03e9f09b51baa1d65",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_central_quang_son",
+   "type": "voice",
+   "name": "Quang Sơn - Miền Trung",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung"
+   },
+   "description": "Giọng nam miền Trung, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_central_quang_son.wav",
+    "sha256": "c24eaa26d785f578e3425e138464bc904f6cb07a7acabafc37266aad5d409cab",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_central_ngoc_tran",
+   "type": "voice",
+   "name": "Ngọc Trân - Miền Trung",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": null,
+    "pitch": null,
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese",
+    "region": "Trung"
+   },
+   "description": "Giọng nữ miền Trung, tổng hợp bằng VieNeu-TTS v3.",
+   "audio": {
+    "url": "bundled:end_vi_central_ngoc_tran.wav",
+    "sha256": "58ab37b2537d77168f04307d54d242117df56f37b266e5a5677a02a600d2d63a",
+    "ref_text": "Sáng nay trời đẹp quá. Bạn có muốn ghé quán cà phê đầu phố rồi đi dạo một vòng không?"
+   },
+   "author": "VieNeu-TTS v3 (pnnbao-ump)",
+   "license": "Apache-2.0",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_narrator_female",
+   "type": "voice",
+   "name": "Nữ kể chuyện · Trầm",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "middle-aged",
+    "pitch": "low pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_narrator_female.wav",
+    "sha256": "21bc85f1580a9fccd7b79723590794021bbbc18abc6cf8cad0a88665e5c4ede0",
+    "ref_text": "Chiều xuống, con đường nhỏ dẫn về ngôi nhà bên sông. Một câu chuyện mới bắt đầu từ những điều rất đỗi bình thường."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_narrator_male",
+   "type": "voice",
+   "name": "Nam kể chuyện · Trầm",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "middle-aged",
+    "pitch": "low pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_narrator_male.wav",
+    "sha256": "1c1b3df13d0549bfac1ba4be48e235318d92ad1da333eb0bbae26ce96599a42c",
+    "ref_text": "Chiều xuống, con đường nhỏ dẫn về ngôi nhà bên sông. Một câu chuyện mới bắt đầu từ những điều rất đỗi bình thường."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_storyteller",
+   "type": "voice",
+   "name": "Nam cao tuổi · Kể chuyện",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "elderly",
+    "pitch": "moderate pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_storyteller.wav",
+    "sha256": "a0f92c9af201170c5370f99cc9167e883e2c91cbfddfbeaedc2c9da075889510",
+    "ref_text": "Chiều xuống, con đường nhỏ dẫn về ngôi nhà bên sông. Một câu chuyện mới bắt đầu từ những điều rất đỗi bình thường."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_companion",
+   "type": "voice",
+   "name": "Nữ trò chuyện · Trung âm",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "young adult",
+    "pitch": "moderate pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_companion.wav",
+    "sha256": "865063205a294723d0dde22d90bb22c59823edcd7b6a329a3cfb181ec120e341",
+    "ref_text": "Chào bạn, hôm nay mọi việc thế nào? Mình cùng ngồi lại một chút và chia sẻ những câu chuyện trong ngày nhé."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_conversational",
+   "type": "voice",
+   "name": "Nam trò chuyện · Trung âm",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "young adult",
+    "pitch": "moderate pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_conversational.wav",
+    "sha256": "f0810438061778a08f4f905911836998ff81e28cdfdf541149d3efec1f0f7769",
+    "ref_text": "Chào bạn, hôm nay mọi việc thế nào? Mình cùng ngồi lại một chút và chia sẻ những câu chuyện trong ngày nhé."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_character",
+   "type": "voice",
+   "name": "Nữ thiếu niên · Nhân vật",
+   "use_case": "characters",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "teenager",
+    "pitch": "high pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_character.wav",
+    "sha256": "7cd8d6ab8e54499f905a0c0a7dc33108227f904bc988ca34cf009d560ef9d3d7",
+    "ref_text": "Khoan đã! Phía sau cánh cửa kia có điều gì vậy? Chúng ta hãy cùng tìm hiểu, nhưng nhớ đi thật khẽ nhé."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_creator",
+   "type": "voice",
+   "name": "Nữ trẻ · Nội dung mạng xã hội",
+   "use_case": "social",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "young adult",
+    "pitch": "high pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_creator.wav",
+    "sha256": "b6089ca38e0361befa10258d67879f3948d98e7476e00b40d35fabd8c2099b50",
+    "ref_text": "Chào mọi người, hôm nay mình chia sẻ một mẹo nhỏ để sắp xếp công việc. Cùng thử và xem điều gì phù hợp với bạn nhé."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_presenter",
+   "type": "voice",
+   "name": "Nam trung niên · Dẫn chương trình",
+   "use_case": "entertainment",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "middle-aged",
+    "pitch": "moderate pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_presenter.wav",
+    "sha256": "33aefec7b70894f90c1889a333ce3af7cc908c9e3cdf337158af531db11f5df4",
+    "ref_text": "Xin chào quý vị và các bạn. Chương trình hôm nay có nhiều câu chuyện thú vị, mời quý vị cùng theo dõi."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_advertisement",
+   "type": "voice",
+   "name": "Nữ trung niên · Quảng cáo",
+   "use_case": "advertisement",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "middle-aged",
+    "pitch": "moderate pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_advertisement.wav",
+    "sha256": "1b888987d9b80ad8b7faee4c9ffb5460d58a46c6ef06b52cb3f97dc2554aeb4b",
+    "ref_text": "Khám phá một cách mới để làm việc nhẹ nhàng hơn. Bắt đầu từ hôm nay, dành thêm thời gian cho những điều bạn yêu thích."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_educator",
+   "type": "voice",
+   "name": "Nữ thuyết minh · Cao",
+   "use_case": "informative",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "middle-aged",
+    "pitch": "high pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_educator.wav",
+    "sha256": "686eaba25e70cfb04ec78e72d4d89c385b384b90b24d0dc047413ad32dbb17e8",
+    "ref_text": "Để hiểu vấn đề này, chúng ta bắt đầu từ một ví dụ đơn giản. Hãy quan sát từng bước và so sánh kết quả."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_narrator_female_senior",
+   "type": "voice",
+   "name": "Nữ cao tuổi · Kể chuyện trầm",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "elderly",
+    "pitch": "low pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_narrator_female_senior.wav",
+    "sha256": "33d456201b9af0d1faf37d741afd9eeaa0c45635900de9b21e1ba4dc835468ed",
+    "ref_text": "Chiều xuống, con đường nhỏ dẫn về ngôi nhà bên sông. Một câu chuyện mới bắt đầu từ những điều rất đỗi bình thường."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_narrator_male_senior",
+   "type": "voice",
+   "name": "Nam cao tuổi · Kể chuyện trầm",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "elderly",
+    "pitch": "low pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_narrator_male_senior.wav",
+    "sha256": "87d18ed404c436fd49b79cace1524e7b869f3bb9b3ef4aec0e84fd10803b3a52",
+    "ref_text": "Chiều xuống, con đường nhỏ dẫn về ngôi nhà bên sông. Một câu chuyện mới bắt đầu từ những điều rất đỗi bình thường."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_companion_female_senior",
+   "type": "voice",
+   "name": "Nữ cao tuổi · Trò chuyện trung âm",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "elderly",
+    "pitch": "moderate pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_companion_female_senior.wav",
+    "sha256": "b2df9ef9b793bdab4684a6c5a2cebcc1880d88828efdf02129f5a7886b007e48",
+    "ref_text": "Chào bạn, hôm nay mọi việc thế nào? Mình cùng ngồi lại một chút và chia sẻ những câu chuyện trong ngày nhé."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_companion_male_senior",
+   "type": "voice",
+   "name": "Nam cao tuổi · Trò chuyện cao",
+   "use_case": "conversational",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "elderly",
+    "pitch": "high pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_companion_male_senior.wav",
+    "sha256": "3316cc4473953b4d6237fc890bc5a6bda4a44b00425e634d9079c10f1b563fb1",
+    "ref_text": "Chào bạn, hôm nay mọi việc thế nào? Mình cùng ngồi lại một chút và chia sẻ những câu chuyện trong ngày nhé."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_narrator_female_young",
+   "type": "voice",
+   "name": "Nữ trẻ · Kể chuyện trầm",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "young adult",
+    "pitch": "low pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_narrator_female_young.wav",
+    "sha256": "afd54b513f5107a8f828f014e8b09d79267d154dc6249316cff10d8a95192e20",
+    "ref_text": "Chiều xuống, con đường nhỏ dẫn về ngôi nhà bên sông. Một câu chuyện mới bắt đầu từ những điều rất đỗi bình thường."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_narrator_male_young",
+   "type": "voice",
+   "name": "Nam trẻ · Kể chuyện trầm",
+   "use_case": "narration",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "young adult",
+    "pitch": "low pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_narrator_male_young.wav",
+    "sha256": "17e0f0c6b3c01d7ac2f020a7c4c62fba3c399276593ca7cf4b7d4f364986cfb7",
+    "ref_text": "Chiều xuống, con đường nhỏ dẫn về ngôi nhà bên sông. Một câu chuyện mới bắt đầu từ những điều rất đỗi bình thường."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_creator_male",
+   "type": "voice",
+   "name": "Nam trẻ · Nội dung mạng xã hội",
+   "use_case": "social",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "young adult",
+    "pitch": "high pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_creator_male.wav",
+    "sha256": "c068f6362492aa802d65ec65d0819e72c6d17c22f58144e85818e137a8c0ccbf",
+    "ref_text": "Chào mọi người, hôm nay mình chia sẻ một mẹo nhỏ để sắp xếp công việc. Cùng thử và xem điều gì phù hợp với bạn nhé."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_presenter_female",
+   "type": "voice",
+   "name": "Nữ trẻ · Dẫn chương trình rất cao",
+   "use_case": "entertainment",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "female",
+    "age": "young adult",
+    "pitch": "very high pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nữ thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_presenter_female.wav",
+    "sha256": "a52438f9dc31a4b38c9e2e1309ffc6fb873a4d2b441e6a5b78a7c390d27b2914",
+    "ref_text": "Xin chào quý vị và các bạn. Chương trình hôm nay có nhiều câu chuyện thú vị, mời quý vị cùng theo dõi."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_advertisement_male",
+   "type": "voice",
+   "name": "Nam trung niên · Giới thiệu cao",
+   "use_case": "advertisement",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "middle-aged",
+    "pitch": "high pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_advertisement_male.wav",
+    "sha256": "fa7d4e6b3a24c71b7ecf2ce874c78448c4aee65f0a425da00937fee5dc31634e",
+    "ref_text": "Khám phá một cách mới để làm việc nhẹ nhàng hơn. Bắt đầu từ hôm nay, dành thêm thời gian cho những điều bạn yêu thích."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
+  },
+  {
+   "id": "end_vi_educator_male",
+   "type": "voice",
+   "name": "Nam trẻ · Thuyết minh rất trầm",
+   "use_case": "informative",
+   "language": "Vietnamese",
+   "facets": {
+    "gender": "male",
+    "age": "young adult",
+    "pitch": "very low pitch",
+    "accent": null,
+    "whisper": false,
+    "lang": "Vietnamese"
+   },
+   "description": "Giọng nam thiết kế bằng OmniVoice, lấy từ EditornghiepduStudio.",
+   "audio": {
+    "url": "bundled:end_vi_educator_male.wav",
+    "sha256": "50c8c3b772258bcfc8a0b7482677fa092f953ef8fc195c0366e27e6ad7d49578",
+    "ref_text": "Để hiểu vấn đề này, chúng ta bắt đầu từ một ví dụ đơn giản. Hãy quan sát từng bước và so sánh kết quả."
+   },
+   "author": "EditornghiepduStudio / OmniVoice",
+   "license": "CC-BY-NC",
+   "source": "ldvoice",
+   "added_at": "2026-12-17"
   }
  ],
  "packs": [
@@ -680,6 +1856,64 @@
     "ldv_vi_south_male_2",
     "ldv_vi_south_male_3",
     "ldv_vi_south_male_4"
+   ]
+  },
+  {
+   "id": "end_vieneu",
+   "name": "VieNeu (Bắc - Trung - Nam)",
+   "item_ids": [
+    "end_vi_south_thuy_dung",
+    "end_vi_south_thai_son",
+    "end_vi_south_thuc_doan",
+    "end_vi_south_minh_triet",
+    "end_vi_south_my_duyen",
+    "end_vi_south_duc_tri",
+    "end_vi_south_kim_thanh",
+    "end_vi_south_adam",
+    "end_vi_south_ai_han",
+    "end_vi_north_adam_bua",
+    "end_vi_north_truc_ly",
+    "end_vi_north_anh_khoi",
+    "end_vi_north_mai_anh",
+    "end_vi_north_minh_quan_pro",
+    "end_vi_north_thien_tam_duc",
+    "end_vi_north_ngoc_huyen",
+    "end_vi_north_minh_duc",
+    "end_vi_north_pham_tuyen",
+    "end_vi_north_xuan_vinh",
+    "end_vi_north_thanh_binh",
+    "end_vi_north_ngoc_linh",
+    "end_vi_north_doan_trang",
+    "end_vi_north_quynh_anh",
+    "end_vi_north_manh_dung",
+    "end_vi_central_quang_son",
+    "end_vi_central_ngoc_tran"
+   ]
+  },
+  {
+   "id": "end_thiet_ke",
+   "name": "Giọng thiết kế Editornghiepdu",
+   "item_ids": [
+    "end_vi_narrator_female",
+    "end_vi_narrator_male",
+    "end_vi_storyteller",
+    "end_vi_companion",
+    "end_vi_conversational",
+    "end_vi_character",
+    "end_vi_creator",
+    "end_vi_presenter",
+    "end_vi_advertisement",
+    "end_vi_educator",
+    "end_vi_narrator_female_senior",
+    "end_vi_narrator_male_senior",
+    "end_vi_companion_female_senior",
+    "end_vi_companion_male_senior",
+    "end_vi_narrator_female_young",
+    "end_vi_narrator_male_young",
+    "end_vi_creator_male",
+    "end_vi_presenter_female",
+    "end_vi_advertisement_male",
+    "end_vi_educator_male"
    ]
   }
  ]
