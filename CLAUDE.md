@@ -1,3 +1,9 @@
+## LDVoice: check and release
+
+Check: `uv run python scripts/ldvoice/check.py` (add `--full` for the full test suites).
+Release: `uv run python scripts/ldvoice/bump_version.py X.Y.Z`, get that onto `main`,
+then `uv run python scripts/ldvoice/release.py X.Y.Z` (`--dry-run` checks only).
+
 ## Active desktop: Electron only
 
 Electron (`electron/`) is the only desktop and web UI. The Tauri shell and legacy
