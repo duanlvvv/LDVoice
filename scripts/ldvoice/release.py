@@ -8,7 +8,13 @@ Needs the GitHub CLI (gh), signed in. First checks that package.json on main is
 X.Y.Z (run bump_version.py and merge that first) and that tag vX.Y.Z is free,
 then asks you to type the tag. Then it dispatches "Build LDVoice for Windows"
 (ldvoice-windows.yml) on main, waits for it, and dispatches ldvoice-release.yml
-with that run id and the tag.
+with that run id and the tag. The release is tagged at the commit the build
+ran on, even if main has moved on since.
+
+If the build passed but publishing failed, publish that build again without
+rebuilding:
+
+    uv run python scripts/ldvoice/release.py 1.0.3 --build-run-id 123456789
 """
 from __future__ import annotations
 
@@ -28,7 +34,8 @@ RELEASE_WORKFLOW = "ldvoice-release.yml"
 def gh_exe() -> str:
     exe = shutil.which("gh")
     if exe is None:
-        sys.exit("gh chưa được cài: https://cli.github.com")
+        sys.exit("gh chưa được cài. Cài bằng `winget install --id GitHub.cli` "
+                 "(hoặc https://cli.github.com), mở terminal mới rồi chạy `gh auth login`.")
     return exe
 
 
@@ -61,23 +68,39 @@ def dispatch_and_find(workflow: str, *fields: str) -> int:
     sys.exit(f"Đã dispatch {workflow} nhưng không thấy run mới sau 2 phút. Xem tab Actions.")
 
 
-def watch(run_id: int) -> None:
+def run_state(run_id: int) -> dict:
+    out = gh("run", "view", str(run_id), "--repo", REPO,
+             "--json", "status,conclusion,headSha,workflowName").stdout
+    return json.loads(out)
+
+
+def watch(run_id: int) -> dict:
+    """Wait for `run_id` to finish; exit unless it succeeded. Returns its state."""
     print(f"https://github.com/{REPO}/actions/runs/{run_id}")
-    # Output goes straight to the terminal so the progress stays visible.
-    status = subprocess.run(
-        [gh_exe(), "run", "watch", str(run_id), "--repo", REPO,
-         "--exit-status", "--interval", "60"],
-    ).returncode
-    if status != 0:
-        sys.exit(f"Run {run_id} không thành công. Dừng lại, chưa phát hành gì thêm.")
+    while True:
+        # Output goes straight to the terminal so the progress stays visible.
+        subprocess.run([gh_exe(), "run", "watch", str(run_id), "--repo", REPO, "--interval", "60"])
+        # `gh run watch` also stops on a dropped connection during a two-hour
+        # build, so the run's own state decides, not its exit code.
+        state = run_state(run_id)
+        if state["status"] == "completed":
+            break
+        print("Mất kết nối khi theo dõi, run vẫn đang chạy. Theo dõi tiếp sau 1 phút...")
+        time.sleep(60)
+    if state["conclusion"] != "success":
+        sys.exit(f"Run {run_id} kết thúc với {state['conclusion']}. Dừng lại, chưa phát hành gì thêm.")
+    return state
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("version", help="version to release, X.Y.Z")
     parser.add_argument("--dry-run", action="store_true", help="run the checks only")
+    parser.add_argument("--build-run-id", type=int,
+                        help="publish this successful build run instead of building again")
     args = parser.parse_args()
-    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8", errors="replace")
     if not re.fullmatch(r"\d+\.\d+\.\d+", args.version):
         parser.error(f"phiên bản phải có dạng 1.0.3, không phải {args.version!r}")
     tag = f"v{args.version}"
@@ -94,17 +117,32 @@ def main() -> int:
         sys.exit(f"Tag {tag} đã có trên GitHub.")
     print(f"Kiểm tra đạt: main ở {args.version}, tag {tag} chưa có.")
 
+    if args.build_run_id:
+        build = run_state(args.build_run_id)
+        if build["workflowName"] != "Build LDVoice for Windows" or build["conclusion"] != "success":
+            sys.exit(f"Run {args.build_run_id} không phải một lần build LDVoice thành công.")
+        print(f"Dùng lại bản build ở run {args.build_run_id}.")
+
     if args.dry_run:
-        print(f"Sẽ chạy: {BUILD_WORKFLOW} trên main, chờ xong, rồi "
-              f"{RELEASE_WORKFLOW} với run_id đó và tag {tag}. (dry-run: không dispatch gì)")
+        first = (f"dùng lại run {args.build_run_id}" if args.build_run_id
+                 else f"chạy {BUILD_WORKFLOW} trên main, chờ xong")
+        print(f"Sẽ {first}, rồi {RELEASE_WORKFLOW} với run_id đó và tag {tag}. "
+              "(dry-run: không dispatch gì)")
         return 0
-    if input(f"Gõ {tag} để build và phát hành: ").strip() != tag:
+    try:
+        answer = input(f"Gõ {tag} để build và phát hành: ").strip()
+    except EOFError:
+        answer = ""
+    if answer != tag:
         print("Đã huỷ.")
         return 1
 
-    build_id = dispatch_and_find(BUILD_WORKFLOW)
-    print(f"Đang build (run {build_id}), có thể mất tới 2 tiếng.")
-    watch(build_id)
+    if args.build_run_id:
+        build_id = args.build_run_id
+    else:
+        build_id = dispatch_and_find(BUILD_WORKFLOW)
+        print(f"Đang build (run {build_id}), có thể mất tới 2 tiếng.")
+        watch(build_id)
     release_id = dispatch_and_find(RELEASE_WORKFLOW, f"run_id={build_id}", f"tag={tag}")
     print(f"Đang tạo release {tag} (run {release_id}).")
     watch(release_id)

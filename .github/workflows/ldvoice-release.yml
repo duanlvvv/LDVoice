@@ -28,7 +28,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.run_id }}
         run: |
           ls -la dist
-          gh release create "$TAG" dist/* --latest --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+          # Tag the commit the installer was built from, not today's main.
+          target=$(gh run view "$RUN_ID" --repo "$GITHUB_REPOSITORY" --json headSha -q .headSha)
+          gh release create "$TAG" dist/* --latest --repo "$GITHUB_REPOSITORY" --target "$target" \
             --title "LDVoice $TAG" --notes "Bộ cài LDVoice cho Windows x64 (chưa ký số). Mã nguồn: kho này (AGPL-3.0)."
