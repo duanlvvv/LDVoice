@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { constants, copyFileSync, existsSync, mkdirSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
@@ -31,4 +31,24 @@ export function ownStorageEnv(
       ? { OMNIVOICE_ENGINES_DIR: engines }
       : {}),
   };
+}
+
+/**
+ * Saved settings (data location, tokens, ROCm choice) in LDVoice's own folder. The
+ * shared file is read by the other apps too: moving the data folder here would have
+ * moved theirs, and removing LDVoice's data would have removed their settings.
+ * Starts as a copy of the shared file, which is left alone.
+ */
+export function ownEnvFile(
+  userData: string,
+  shared = join(homedir(), '.config', 'omnivoice', 'env'),
+): string {
+  const own = join(userData, 'settings.env');
+  try {
+    mkdirSync(userData, { recursive: true });
+    copyFileSync(shared, own, constants.COPYFILE_EXCL);
+  } catch {
+    /* Nothing shared to start from, or already copied. */
+  }
+  return own;
 }

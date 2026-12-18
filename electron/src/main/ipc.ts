@@ -42,9 +42,10 @@ import {
   DISK_RESET_SCOPES,
   purgeResetScopes,
   scanResetScopes,
+  within,
   type ResetRoots,
 } from './reset-data';
-import { inspectDataRelocation, relocateDataDirectory } from './data-relocation';
+import { inspectDataRelocation, relocateDataDirectory, userEnvironmentPath } from './data-relocation';
 import { createUninstallPlan, scanUninstallTargets, type UninstallRoots } from './uninstall-data';
 import { scheduleUninstallCleanup } from './uninstall-cleanup';
 import { sendToLiveWindow } from './window-safety';
@@ -353,7 +354,10 @@ async function uninstallRoots(supervisor: BackendSupervisor): Promise<UninstallR
     environment: app.getPath('userData'),
     runtimeEnvironment: supervisor.ownedRuntimeEntries,
     logs: app.getPath('logs'),
-    userEnvironment: join(homedir(), '.config', 'omnivoice'),
+    // LDVoice's own settings file goes with its app folder; the shared folder is not ours.
+    userEnvironment: within(userEnvironmentPath(), app.getPath('userData'))
+      ? app.getPath('userData')
+      : join(homedir(), '.config', 'omnivoice'),
     models: roots.models,
   };
 }

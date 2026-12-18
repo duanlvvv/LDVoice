@@ -97,9 +97,10 @@ fn app_parent(path: &Path, home: Option<&Path>) -> bool {
 }
 
 fn exact_managed_layout(path: &Path, home: Option<&Path>) -> bool {
-    const APP_NAMES: [&str; 4] = [
+    const APP_NAMES: [&str; 5] = [
         "OmniVoice",
         ".omnivoice",
+        "LDVoice",
         "VoiceStudio",
         "com.debpalash.omnivoice-studio",
     ];

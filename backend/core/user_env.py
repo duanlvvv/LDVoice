@@ -31,7 +31,9 @@ _LAUNCH_WINS = frozenset({"OMNIVOICE_TORCH_VARIANT"})
 # that name one (core.browser_guard, core.url_safety). Stdlib-only module, so
 # the guarded yt-dlp subprocess can import it too.
 DESKTOP_ENV_FILE_HINT = (
-    "for the desktop app, as a line in ~/.config/omnivoice/env on macOS and "
+    f"as a line in {os.environ['OMNIVOICE_ENV_FILE']}"  # the installed app names its own
+    if os.path.basename(os.environ.get("OMNIVOICE_ENV_FILE", "")) == "settings.env"
+    else "for the desktop app, as a line in ~/.config/omnivoice/env on macOS and "
     "Linux, or %USERPROFILE%\\.config\\omnivoice\\env on Windows"
 )
 

@@ -42,7 +42,9 @@ Runtime or model folders you moved to a custom location are left in place.
 The installed LDVoice app keeps its voices and projects in the `data` folder of its
 own app folder (`%APPDATA%\LDVoice\data` on Windows). Its first start copies them
 from the shared `OmniVoice` folder listed below, which other apps built from this
-source may still use; installed engines stay in that shared folder.
+source may still use; installed engines stay in that shared folder. Its saved settings
+are in `settings.env` in the same app folder, started from a copy of
+`~/.config/omnivoice/env`.
 
 ## Resetting instead of uninstalling
 

@@ -8,21 +8,23 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+### Added
+
+- 46 more Vietnamese voices in the library: 26 regional VieNeu voices (Apache-2.0) and 20 designed OmniVoice voices for non-commercial use
+
 ### Changed
 
-- **The voice library is easier to read.** Vietnamese and international voices share one
-  card (name, description, preview, use) with search, categories and filters beside them.
-- **The left menu stays open on every page**, with each group expanded. It still folds by
-  hand, and Settings can fold it automatically.
+- The voice library shows Vietnamese and international voices on one card with preview, search, categories and filters
+- The left menu stays open on every page with each group expanded; it still folds by hand, and Settings can fold it automatically
 
 ### Fixed
 
-- **LDVoice works beside other apps built from the same source.** The installed app has its
-  own backend port (3910) and its own data folder, so it no longer attaches to another
-  app's backend and shows an empty voice library. Voices, projects and settings are copied
-  on the first start and the old folder is left untouched. Scripts that call the installed
-  app on port 3900 must use 3910; source and Docker backends keep 3900.
-- The mouse wheel scrolls the left menu again.
+- The installed LDVoice runs beside other apps built from the same source, with its own data folder and backend port 3910; scripts that call it on port 3900 must use 3910
+- The mouse wheel scrolls the left menu again
+- Vietnamese dubbing and subtitles follow the speech again instead of packing every line into the first seconds
+- LDVoice keeps its saved settings in its own folder, so moving or removing its data no longer changes other apps built from this source
+- Resetting only the logs no longer deletes your voices and projects
+- Remove all data works in LDVoice, and content removed with Reset & remove is not copied back
 
 ## [0.6.1] — 2026-12-12
 

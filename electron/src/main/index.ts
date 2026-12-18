@@ -58,6 +58,7 @@ import { startAccount } from './account';
 import { installAppIdentity, installMacApplicationMenu } from './app-identity';
 import { APP_ID, PRODUCT_NAME } from '../../../config/app-config.mjs';
 import { restoreSecurityScopedDirectories } from './security-scoped-files';
+import { ownEnvFile } from './own-storage';
 import { mkdirSync } from 'node:fs';
 import { homedir, userInfo } from 'node:os';
 import { terminalMeetingDirectory } from './distribution';
@@ -96,6 +97,9 @@ const OVERLAY = { color: '#00000000', symbolColor: '#737373', height: 52 };
 
 logStartup('main module loaded');
 installAppIdentity(app);
+// Before anything reads saved settings; the backend inherits it.
+if (app.isPackaged && !process.env.OMNIVOICE_ENV_FILE?.trim())
+  process.env.OMNIVOICE_ENV_FILE = ownEnvFile(app.getPath('userData'));
 registerAppScheme();
 
 const mainErrors = new MainErrorJournal(
