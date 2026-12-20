@@ -4,6 +4,8 @@ from __future__ import annotations
 import importlib.util
 import json
 import subprocess
+import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -40,16 +42,53 @@ def test_frontend_tests_are_listed_not_globbed():
 
 def test_a_missing_tool_fails_its_step_with_a_hint(capsys):
     ok = check.run_step("Electron lint", [(["{vp}", "lint"], ROOT)],
-                        tools={}, missing={"vp": "chạy `npm ci` trong thư mục electron"})
+                        tools={}, missing={"vp": "chạy `bun install --frozen-lockfile` ở thư mục gốc repo"})
     assert not ok
-    assert "npm ci" in capsys.readouterr().out
+    assert "bun install" in capsys.readouterr().out
+
+
+def test_missing_node_modules_points_to_bun_install(monkeypatch, tmp_path):
+    # The lockfile is bun.lock: `npm ci` fails, so the hint must not suggest it.
+    monkeypatch.setattr(check, "ELECTRON", tmp_path)
+    _found, missing = check.resolve_tools()
+    assert "bun install --frozen-lockfile" in missing["vp"]
+    assert "npm" not in missing["vp"]
 
 
 def test_a_failing_command_prints_its_log(capsys):
     ok = check.run_step("Bad", [(["{python}", "-c", "import sys; print('boom'); sys.exit(3)"], ROOT)],
-                        tools={"python": __import__("sys").executable}, missing={})
+                        tools={"python": sys.executable}, missing={})
     out = capsys.readouterr().out
     assert not ok and "lỗi" in out and "boom" in out
+
+
+def test_uv_sync_runs_first_and_shows_its_output():
+    # Its own visible step, so a first run's PyTorch download doesn't look like a hang.
+    script = (ROOT / "scripts" / "ldvoice" / "check.py").read_text(encoding="utf-8")
+    assert check.SYNC_STEP[1] == [(["{uv}", "sync"], ROOT)]
+    assert "[SYNC_STEP] + quick_steps()" in script
+    assert "stream=name == SYNC_STEP[0]" in script
+
+
+def test_a_streamed_step_does_not_capture_its_output(capfd):
+    ok = check.run_step("Loud", [(["{python}", "-c", "print('progress 50%')"], ROOT)],
+                        tools={"python": sys.executable}, missing={}, stream=True)
+    out = capfd.readouterr().out
+    assert ok and "progress 50%" in out and "Loud: đạt" in out
+
+
+def test_a_timed_out_step_does_not_wait_for_a_leftover_child(monkeypatch, capsys):
+    # The child starts a grandchild that keeps running (and holding the output)
+    # after the child is killed; the step must still end at the timeout.
+    monkeypatch.setattr(check, "STEP_TIMEOUT", 1)
+    code = ("import subprocess, sys, time; "
+            "subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(20)']); "
+            "time.sleep(20)")
+    started = time.monotonic()
+    ok = check.run_step("Slow", [(["{python}", "-c", code], ROOT)],
+                        tools={"python": sys.executable}, missing={})
+    assert not ok and time.monotonic() - started < 10
+    assert "quá" in capsys.readouterr().out
 
 
 # --- bump_version.py --------------------------------------------------------
@@ -122,17 +161,28 @@ def test_watch_stops_on_a_failed_run(monkeypatch):
         release.watch(1)
 
 
-def _fake_gh(monkeypatch, *, version="1.0.3", tag_exists=False, build=None):
+GOOD_BUILD = {"workflowName": "Build LDVoice for Windows", "conclusion": "success",
+              "status": "completed", "headBranch": "main", "headSha": "new1234"}
+
+
+def _fake_gh(monkeypatch, *, version="1.0.3", tag_exists=False, tag_error="", build=None,
+             commits=None):
+    """`commits` maps a commit sha to the version in its package.json."""
     calls = []
+    commits = {"new1234": version, **(commits or {})}
 
     def gh(*args, check=True):
         calls.append(args)
         if args[:2] == ("auth", "status"):
             return subprocess.CompletedProcess(args, 0, "", "")
         if args[0] == "api" and "contents/package.json" in args[-1]:
-            return subprocess.CompletedProcess(args, 0, json.dumps({"version": version}), "")
+            ref = args[-1].split("ref=")[1]
+            found = version if ref == "main" else commits[ref]
+            return subprocess.CompletedProcess(args, 0, json.dumps({"version": found}), "")
         if args[0] == "api":
-            return subprocess.CompletedProcess(args, 0 if tag_exists else 1, "", "")
+            if tag_exists:
+                return subprocess.CompletedProcess(args, 0, "{}", "")
+            return subprocess.CompletedProcess(args, 1, "", tag_error or "gh: Not Found (HTTP 404)")
         if args[:2] == ("run", "view"):
             return subprocess.CompletedProcess(args, 0, json.dumps(build), "")
         raise AssertionError(f"unexpected gh call {args}")
@@ -157,11 +207,76 @@ def test_a_version_not_on_main_stops_before_anything(monkeypatch):
 
 
 def test_build_run_id_must_be_a_successful_build(monkeypatch):
-    _fake_gh(monkeypatch, build={"workflowName": "Build LDVoice for Windows",
-                                 "conclusion": "failure", "status": "completed", "headSha": "x"})
+    _fake_gh(monkeypatch, build={**GOOD_BUILD, "conclusion": "failure"})
     monkeypatch.setattr("sys.argv", ["release.py", "1.0.3", "--dry-run", "--build-run-id", "5"])
     with pytest.raises(SystemExit, match="5"):
         release.main()
+
+
+def test_build_run_id_of_an_old_version_is_refused(monkeypatch):
+    # A successful build of 1.0.2 must not be published as v1.0.3.
+    _fake_gh(monkeypatch, build={**GOOD_BUILD, "headSha": "old5678"}, commits={"old5678": "1.0.2"})
+    monkeypatch.setattr("sys.argv", ["release.py", "1.0.3", "--dry-run", "--build-run-id", "5"])
+    with pytest.raises(SystemExit, match="1.0.2"):
+        release.main()
+
+
+def test_build_run_id_from_another_branch_is_refused(monkeypatch):
+    _fake_gh(monkeypatch, build={**GOOD_BUILD, "headBranch": "try-something"})
+    monkeypatch.setattr("sys.argv", ["release.py", "1.0.3", "--dry-run", "--build-run-id", "5"])
+    with pytest.raises(SystemExit, match="try-something"):
+        release.main()
+
+
+def test_a_matching_build_run_id_passes_the_dry_run(monkeypatch, capsys):
+    _fake_gh(monkeypatch, build=GOOD_BUILD)
+    monkeypatch.setattr("sys.argv", ["release.py", "1.0.3", "--dry-run", "--build-run-id", "5"])
+    assert release.main() == 0
+    assert "run 5" in capsys.readouterr().out
+
+
+def test_a_new_build_is_checked_before_publishing(monkeypatch):
+    # main moved to 1.0.4 while the build ran: stop before the release workflow.
+    _fake_gh(monkeypatch, build={**GOOD_BUILD, "headSha": "moved99"}, commits={"moved99": "1.0.4"})
+    dispatched = []
+    monkeypatch.setattr(release, "dispatch_and_find", lambda wf, *f: dispatched.append(wf) or 7)
+    monkeypatch.setattr(release, "watch", lambda run_id: GOOD_BUILD)
+    monkeypatch.setattr("builtins.input", lambda prompt: "v1.0.3")
+    monkeypatch.setattr("sys.argv", ["release.py", "1.0.3"])
+    with pytest.raises(SystemExit, match="1.0.4"):
+        release.main()
+    assert dispatched == [release.BUILD_WORKFLOW]
+
+
+def test_a_failed_tag_lookup_is_not_taken_as_a_free_tag(monkeypatch):
+    _fake_gh(monkeypatch, tag_error="error connecting to api.github.com")
+    monkeypatch.setattr("sys.argv", ["release.py", "1.0.3", "--dry-run"])
+    with pytest.raises(SystemExit, match="error connecting"):
+        release.main()
+
+
+def test_an_existing_tag_explains_how_to_clean_up(monkeypatch):
+    _fake_gh(monkeypatch, tag_exists=True)
+    monkeypatch.setattr("sys.argv", ["release.py", "1.0.3", "--dry-run"])
+    with pytest.raises(SystemExit, match="cleanup-tag"):
+        release.main()
+
+
+def test_two_new_runs_at_once_stop_instead_of_guessing(monkeypatch):
+    lists = iter([{1, 2}, {1, 2, 3, 4}])
+    monkeypatch.setattr(release, "workflow_run_ids", lambda wf: next(lists))
+    monkeypatch.setattr(release, "gh", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(release.time, "sleep", lambda s: None)
+    with pytest.raises(SystemExit, match="3, 4"):
+        release.dispatch_and_find(release.BUILD_WORKFLOW)
+
+
+def test_one_new_run_is_the_dispatched_one(monkeypatch):
+    lists = iter([{1, 2}, {1, 2}, {1, 2, 3}])
+    monkeypatch.setattr(release, "workflow_run_ids", lambda wf: next(lists))
+    monkeypatch.setattr(release, "gh", lambda *a, **k: subprocess.CompletedProcess(a, 0, "", ""))
+    monkeypatch.setattr(release.time, "sleep", lambda s: None)
+    assert release.dispatch_and_find(release.BUILD_WORKFLOW) == 3
 
 
 def test_no_terminal_input_cancels_instead_of_crashing(monkeypatch):
