@@ -1,7 +1,8 @@
 ## LDVoice: check and release
 
 Check: `uv run python scripts/ldvoice/check.py` (add `--full` for the full test suites).
-It needs uv, Node.js and `electron/node_modules` (`npm ci` in `electron/`), not Bun.
+It needs uv, Node.js and `electron/node_modules`: run `bun install --frozen-lockfile` once
+at the repo root (the lockfile is `bun.lock`; `npm ci` fails).
 Release: `uv run python scripts/ldvoice/bump_version.py X.Y.Z`, get that onto `main`,
 then `uv run python scripts/ldvoice/release.py X.Y.Z` (`--dry-run` checks only; needs
 `gh`, signed in). If the build passed but publishing failed, add `--build-run-id <id>`

@@ -42,9 +42,17 @@ def test_frontend_tests_are_listed_not_globbed():
 
 def test_a_missing_tool_fails_its_step_with_a_hint(capsys):
     ok = check.run_step("Electron lint", [(["{vp}", "lint"], ROOT)],
-                        tools={}, missing={"vp": "chạy `npm ci` trong thư mục electron"})
+                        tools={}, missing={"vp": "chạy `bun install --frozen-lockfile` ở thư mục gốc repo"})
     assert not ok
-    assert "npm ci" in capsys.readouterr().out
+    assert "bun install" in capsys.readouterr().out
+
+
+def test_missing_node_modules_points_to_bun_install(monkeypatch, tmp_path):
+    # The lockfile is bun.lock: `npm ci` fails, so the hint must not suggest it.
+    monkeypatch.setattr(check, "ELECTRON", tmp_path)
+    _found, missing = check.resolve_tools()
+    assert "bun install --frozen-lockfile" in missing["vp"]
+    assert "npm" not in missing["vp"]
 
 
 def test_a_failing_command_prints_its_log(capsys):

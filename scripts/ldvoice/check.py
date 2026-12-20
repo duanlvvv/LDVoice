@@ -8,9 +8,10 @@ LDVoice has no test CI, so this is the gate before a release. Exits 1 if any
 step fails; a failed step prints the end of its log. The first step, `uv sync`,
 shows its progress: on a fresh checkout it downloads PyTorch (several GB).
 
-Needs uv and Node.js, plus `electron/node_modules` (install it once with
-`npm ci` or `bun install` in electron/). Bun itself is not needed: every step
-calls the tool directly instead of going through a package.json script.
+Needs uv and Node.js, plus `electron/node_modules`: install it once with
+`bun install --frozen-lockfile` at the repo root (the lockfile is bun.lock, so
+`npm ci` does not work). After that the steps call the tools directly, so Bun
+is only needed for that install.
 """
 from __future__ import annotations
 
@@ -88,7 +89,7 @@ def resolve_tools() -> tuple[dict[str, str], dict[str, str]]:
             missing[name] = hint
     tsc = ELECTRON / "node_modules" / "typescript" / "bin" / "tsc"
     vp = shutil.which("vp", path=str(ELECTRON / "node_modules" / ".bin"))
-    no_modules = "chưa có electron/node_modules: chạy `npm ci` trong thư mục electron"
+    no_modules = "chưa có electron/node_modules: chạy `bun install --frozen-lockfile` ở thư mục gốc repo"
     if tsc.is_file():
         found["tsc"] = str(tsc)
     else:
