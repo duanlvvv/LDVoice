@@ -5,7 +5,9 @@ It needs uv, Node.js and `electron/node_modules` (`npm ci` in `electron/`), not 
 Release: `uv run python scripts/ldvoice/bump_version.py X.Y.Z`, get that onto `main`,
 then `uv run python scripts/ldvoice/release.py X.Y.Z` (`--dry-run` checks only; needs
 `gh`, signed in). If the build passed but publishing failed, add `--build-run-id <id>`
-to publish that build without rebuilding.
+to publish that build without rebuilding. If publishing failed after the tag was
+created, first remove the broken release and its tag:
+`gh release delete vX.Y.Z --cleanup-tag --repo duanlvvv/LDVoice`.
 
 ## Active desktop: Electron only
 

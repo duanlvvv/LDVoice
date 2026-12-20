@@ -79,7 +79,8 @@ def test_all_version_files_in_lockstep():
 
     The maintained toolchain-required CI-guarded mirrors are pyproject.toml and
     backend/core/version.py's ``_FALLBACK_VERSION`` (the frozen-backend last
-    resort). Archived Tauri manifests stay frozen at their final release.
+    resort), plus the project's own entry in uv.lock. Archived Tauri manifests
+    stay frozen at their final release.
     """
     from pathlib import Path
 
@@ -105,6 +106,11 @@ def test_all_version_files_in_lockstep():
     mirrors = {
         "pyproject.toml": _toml_version(root / "pyproject.toml"),
         "core/version.py": _named_literal(root / "backend/core/version.py", "_FALLBACK_VERSION"),
+        # The project's own entry in the lockfile (scripts/ldvoice/bump_version.py sets it).
+        "uv.lock": re.search(
+            r'(?m)^name = "omnivoice"\r?\nversion = "([^"]+)"',
+            (root / "uv.lock").read_text(encoding="utf-8"),
+        ).group(1),
     }
     drifted = {k: v for k, v in mirrors.items() if v != canonical}
     assert not drifted, f"version mirrors drifted from package.json={canonical!r}: {drifted}"

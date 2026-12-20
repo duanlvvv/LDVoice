@@ -7,7 +7,8 @@
 Needs the GitHub CLI (gh), signed in. First checks that package.json on main is
 X.Y.Z (run bump_version.py and merge that first) and that tag vX.Y.Z is free,
 then asks you to type the tag. Then it dispatches "Build LDVoice for Windows"
-(ldvoice-windows.yml) on main, waits for it, and dispatches ldvoice-release.yml
+(ldvoice-windows.yml) on main, waits for it, checks that the build ran on main
+at a commit whose package.json is X.Y.Z, and dispatches ldvoice-release.yml
 with that run id and the tag. The release is tagged at the commit the build
 ran on, even if main has moved on since.
 
@@ -28,6 +29,7 @@ import time
 
 REPO = "duanlvvv/LDVoice"
 BUILD_WORKFLOW = "ldvoice-windows.yml"
+BUILD_NAME = "Build LDVoice for Windows"
 RELEASE_WORKFLOW = "ldvoice-release.yml"
 
 
@@ -63,15 +65,46 @@ def dispatch_and_find(workflow: str, *fields: str) -> int:
     for _ in range(24):
         time.sleep(5)
         new = workflow_run_ids(workflow) - before
+        if len(new) > 1:
+            # Someone else dispatched the same workflow at the same time: guessing
+            # could watch, or publish, the wrong run.
+            ids = ", ".join(str(i) for i in sorted(new))
+            sys.exit(f"Có {len(new)} run {workflow} mới cùng lúc ({ids}), không biết run nào "
+                     "là của lệnh này. Xem tab Actions; nếu build đúng đã xong, chạy lại "
+                     "với --build-run-id <id>.")
         if new:
-            return max(new)
+            return new.pop()
     sys.exit(f"Đã dispatch {workflow} nhưng không thấy run mới sau 2 phút. Xem tab Actions.")
 
 
 def run_state(run_id: int) -> dict:
     out = gh("run", "view", str(run_id), "--repo", REPO,
-             "--json", "status,conclusion,headSha,workflowName").stdout
+             "--json", "status,conclusion,headSha,headBranch,workflowName").stdout
     return json.loads(out)
+
+
+def version_at(ref: str) -> str:
+    """The version in package.json at `ref` (a branch or a commit) on GitHub."""
+    package = gh("api", "-H", "Accept: application/vnd.github.raw",
+                 f"repos/{REPO}/contents/package.json?ref={ref}").stdout
+    return json.loads(package)["version"]
+
+
+def check_build(run_id: int, version: str) -> None:
+    """Exit unless `run_id` is a successful build on main of exactly `version`.
+
+    Without this an old build, or one from another branch, would be published
+    under the new tag.
+    """
+    build = run_state(run_id)
+    if build["workflowName"] != BUILD_NAME or build["conclusion"] != "success":
+        sys.exit(f"Run {run_id} không phải một lần build LDVoice thành công.")
+    if build["headBranch"] != "main":
+        sys.exit(f"Run {run_id} build từ nhánh {build['headBranch']}, không phải main.")
+    built = version_at(build["headSha"])
+    if built != version:
+        sys.exit(f"Run {run_id} build bản {built} (commit {build['headSha'][:7]}), "
+                 f"không phải {version}. Chưa phát hành gì.")
 
 
 def watch(run_id: int) -> dict:
@@ -107,20 +140,21 @@ def main() -> int:
 
     if gh("auth", "status", check=False).returncode != 0:
         sys.exit("gh chưa đăng nhập. Chạy: gh auth login")
-    package = gh("api", "-H", "Accept: application/vnd.github.raw",
-                 f"repos/{REPO}/contents/package.json?ref=main").stdout
-    on_main = json.loads(package)["version"]
+    on_main = version_at("main")
     if on_main != args.version:
         sys.exit(f"package.json trên main là {on_main}, không phải {args.version}. "
                  "Chạy bump_version.py và đưa lên main trước.")
-    if gh("api", f"repos/{REPO}/git/ref/tags/{tag}", check=False).returncode == 0:
-        sys.exit(f"Tag {tag} đã có trên GitHub.")
+    tag_lookup = gh("api", f"repos/{REPO}/git/ref/tags/{tag}", check=False)
+    if tag_lookup.returncode == 0:
+        sys.exit(f"Tag {tag} đã có trên GitHub. Nếu đó là một lần phát hành hỏng, xoá nó bằng "
+                 f"`gh release delete {tag} --cleanup-tag --repo {REPO}` rồi chạy lại.")
+    # Only "not found" means the tag is free; a network or sign-in error must not.
+    if "HTTP 404" not in tag_lookup.stderr:
+        sys.exit(f"Không kiểm tra được tag {tag}: {tag_lookup.stderr.strip()}")
     print(f"Kiểm tra đạt: main ở {args.version}, tag {tag} chưa có.")
 
     if args.build_run_id:
-        build = run_state(args.build_run_id)
-        if build["workflowName"] != "Build LDVoice for Windows" or build["conclusion"] != "success":
-            sys.exit(f"Run {args.build_run_id} không phải một lần build LDVoice thành công.")
+        check_build(args.build_run_id, args.version)
         print(f"Dùng lại bản build ở run {args.build_run_id}.")
 
     if args.dry_run:
@@ -143,6 +177,8 @@ def main() -> int:
         build_id = dispatch_and_find(BUILD_WORKFLOW)
         print(f"Đang build (run {build_id}), có thể mất tới 2 tiếng.")
         watch(build_id)
+        # main may have moved on while the build ran.
+        check_build(build_id, args.version)
     release_id = dispatch_and_find(RELEASE_WORKFLOW, f"run_id={build_id}", f"tag={tag}")
     print(f"Đang tạo release {tag} (run {release_id}).")
     watch(release_id)

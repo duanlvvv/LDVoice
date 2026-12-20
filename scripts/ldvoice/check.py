@@ -5,7 +5,8 @@
     uv run python scripts/ldvoice/check.py --full   # also the full pytest and Electron suites
 
 LDVoice has no test CI, so this is the gate before a release. Exits 1 if any
-step fails; a failed step prints the end of its log.
+step fails; a failed step prints the end of its log. The first step, `uv sync`,
+shows its progress: on a fresh checkout it downloads PyTorch (several GB).
 
 Needs uv and Node.js, plus `electron/node_modules` (install it once with
 `npm ci` or `bun install` in electron/). Bun itself is not needed: every step
@@ -18,6 +19,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -34,6 +36,12 @@ Step = tuple[str, list[tuple[list[str], Path]]]
 def frontend_tests() -> list[str]:
     # Passing the files instead of a glob: Windows has no shell to expand it.
     return sorted(str(p.relative_to(ROOT)) for p in (ROOT / "tests" / "frontend").glob("*.test.mjs"))
+
+
+# Every `uv run` below syncs the environment first, silently inside a captured
+# step. Syncing here instead, with its output shown, keeps a first run's
+# multi-GB download from looking like a hang.
+SYNC_STEP: Step = ("Python env (uv sync)", [(["{uv}", "sync"], ROOT)])
 
 
 def quick_steps() -> list[Step]:
@@ -92,9 +100,18 @@ def resolve_tools() -> tuple[dict[str, str], dict[str, str]]:
     return found, missing
 
 
+def kill_tree(proc: subprocess.Popen) -> None:
+    """Stop `proc` and, on Windows, everything it started (uv -> pytest workers)."""
+    if os.name == "nt":
+        subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True)
+    else:
+        proc.kill()
+
+
 def run_step(name: str, commands: list[tuple[list[str], Path]],
-             tools: dict[str, str], missing: dict[str, str]) -> bool:
-    print(f"{name} ".ljust(24, "."), end=" ", flush=True)
+             tools: dict[str, str], missing: dict[str, str], stream: bool = False) -> bool:
+    """Run one step. With `stream` its output goes to the terminal as it runs."""
+    print(f"{name} ".ljust(24, "."), end="\n" if stream else " ", flush=True)
     needed = {part[1:-1] for command, _ in commands for part in command
               if part.startswith("{") and part.endswith("}")}
     absent = sorted(needed & missing.keys())
@@ -102,23 +119,33 @@ def run_step(name: str, commands: list[tuple[list[str], Path]],
         print(f"lỗi ({missing[absent[0]]})")
         return False
     env = {**os.environ, "PYTHONIOENCODING": "utf-8", "FORCE_COLOR": "0", "NO_COLOR": "1"}
+    # A streamed step's result comes after its output, so it repeats the name.
+    prefix = f"{name}: " if stream else ""
     for command, cwd in commands:
         argv = [tools.get(part[1:-1], part) if part.startswith("{") else part for part in command]
-        try:
-            result = subprocess.run(
-                argv, cwd=cwd, capture_output=True, text=True, encoding="utf-8",
-                errors="replace", env=env, timeout=STEP_TIMEOUT, stdin=subprocess.DEVNULL,
+        # The log goes to a temp file, not a pipe: a pipe still held open by a
+        # leftover child would block forever after a timeout on Windows.
+        with tempfile.TemporaryFile() as log:
+            out = None if stream else log
+            proc = subprocess.Popen(
+                argv, cwd=cwd, stdout=out, stderr=subprocess.STDOUT if out else None,
+                env=env, stdin=subprocess.DEVNULL,
             )
-        except subprocess.TimeoutExpired:
-            print(f"lỗi (quá {STEP_TIMEOUT // 60} phút: {' '.join(command)})")
-            return False
-        if result.returncode != 0:
-            print("lỗi")
-            lines = (result.stdout + result.stderr).rstrip().splitlines()
-            for line in lines[-LOG_TAIL:]:
-                print(f"    {line}")
-            return False
-    print("đạt")
+            try:
+                returncode = proc.wait(timeout=STEP_TIMEOUT)
+            except subprocess.TimeoutExpired:
+                kill_tree(proc)
+                proc.wait()
+                print(f"{prefix}lỗi (quá {STEP_TIMEOUT // 60} phút: {' '.join(command)})")
+                return False
+            if returncode != 0:
+                print(f"{prefix}lỗi")
+                log.seek(0)
+                lines = log.read().decode("utf-8", errors="replace").rstrip().splitlines()
+                for line in lines[-LOG_TAIL:]:
+                    print(f"    {line}")
+                return False
+    print(f"{prefix}đạt")
     return True
 
 
@@ -131,8 +158,9 @@ def main() -> int:
         stream.reconfigure(encoding="utf-8", errors="replace")
 
     tools, missing = resolve_tools()
-    steps = quick_steps() + (full_steps() if args.full else [])
-    failed = [name for name, commands in steps if not run_step(name, commands, tools, missing)]
+    steps = [SYNC_STEP] + quick_steps() + (full_steps() if args.full else [])
+    failed = [name for name, commands in steps
+              if not run_step(name, commands, tools, missing, stream=name == SYNC_STEP[0])]
     if failed:
         print(f"{len(failed)}/{len(steps)} bước lỗi: {', '.join(failed)}")
         return 1
